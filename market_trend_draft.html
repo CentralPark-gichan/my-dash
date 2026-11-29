@@ -360,10 +360,10 @@ if (true) (() => {
   const AX = {'★': '종합', '가격': '가격', '옵션': '옵션', '수급': '수급', '시점': '시점'};
   const axis = g => Object.entries(AX).find(([k]) => g.startsWith(k))?.[1] || '기타';
   const short = n => n.split(/:| → |\(/)[0].replace(/\s*·\s*참고.*$/, '').trim();
-  const perf = st => { const ps = (st || '').split(/ · |, | — /); const p = ps.find(x => /20일/.test(x)) || ps.find(x => /\d+일 [+−-]/.test(x)) || ps[0] || ''; const n = ps.find(x => /^\d+회/.test(x));
-    return p.replace(/^.*?(\d+일)/, '$1').replace(/\(n ?\d+\)/, '').trim() + (n ? ` · ${n}` : ''); };
+  const perf = st => { const ps = (st || '').split(/ · |, | — |·/); const p = ps.find(x => /20일 [+−-]/.test(x)) || ps.find(x => /\d+일 [+−-]/.test(x)) || ps.find(x => /월말 [+−-]/.test(x)) || ps[0] || ''; const n = ps.find(x => /^\d+회/.test(x));
+    return p.split(' vs ')[0].replace(/^.*(→|후) */, '').replace(/^.*?(\d+일|월말)/, '$1').replace(/\(n ?\d+\)/, '').trim() + (n ? ` · ${n}` : ''); };  // 1회차 점검: 'vs …'·조건 설명 잘라 결과만
   const R = [];
-  V.filter(s => !s.group.startsWith('고점 경고')).forEach(s => R.push({ n: short(s.name), dir: s.kind, unit: /월/.test(s.name) || /고점1/.test(s.name) ? '월초' : '일봉', ax: axis(s.group), st: s.state === 'on' ? 'on' : s.state === 'watch' ? 'near' : 'off', p: perf(s.stat) }));
+  V.filter(s => !s.group.startsWith('고점 경고')).forEach(s => R.push({ n: short(s.name), dir: s.kind, unit: /월초|월 기준가|월 첫|고점1/.test(s.name) ? '월초' : '일봉', ax: axis(s.group), st: s.state === 'on' ? 'on' : s.state === 'watch' ? 'near' : 'off', p: perf(s.stat) }));
   if (J.wb1) R.push({ n: '★ 주봉 바닥1', dir: 'up', unit: '주봉', ax: '종합', st: J.wb1.on ? 'on' : J.wb1.state === '근접' ? 'near' : 'off', p: '4주 +5.4%(78%) · 12주 +13.4%(89%)' });
   if (J.axes3) { R.push({ n: '세 축 모두 위', dir: 'up', unit: '일봉', ax: '종합', st: J.axes3.all3 ? 'on' : 'off', p: '20일 +4.38%(71%)' });
     R.push({ n: '두 축 이상 아래', dir: 'down', unit: '일봉', ax: '종합', st: J.axes3.dn2 ? 'on' : 'off', p: '10일 −1.36%(하락 66%)' }); }
@@ -373,18 +373,20 @@ if (true) (() => {
   const chip = (t, c) => `<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:9px;font-size:11.5px;border:1px solid ${c || 'var(--line)'};${c ? 'color:' + c : ''}">${t}</span>`;
   const dchip = d => d === 'down' ? chip('고점', '#2f6fe0') : d === 'info' ? chip('시점', '#7c3aed') : chip('바닥', '#e0343a');
   const stc = s => s === 'on' ? '<b class="up">● 켜짐</b>' : s === 'near' ? '<b style="color:#c98500">◐ 근접</b>' : '<span class="sub">○</span>';
-  const onUp = R.filter(r => r.st === 'on' && r.dir === 'up').length, onDn = R.filter(r => r.st === 'on' && r.dir === 'down').length, near = R.filter(r => r.st === 'near').map(r => r.n);
+  // 1회차 점검: 자주 켜지는 보조 신호(월 첫 트리플 크라운 등)가 '바닥 3'처럼 부풀리지 않게 핵심(종합)과 보조를 나눠 셈
+  const cnt = (d, core) => R.filter(r => r.st === 'on' && r.dir === d && (r.ax === '종합') === core).length;
+  const onUp = cnt('up', true), onDn = cnt('down', true), subUp = cnt('up', false), subDn = cnt('down', false), near = R.filter(r => r.st === 'near').map(r => r.n);
   const rg = J.regime_now ? J.regime_now.r : '', rgMean = {상승: '바닥 = 눌림 매수 · 고점 = 쉬어가기', 하락: '바닥 = 전환 시도 · 고점 = 하락 지속', 횡보: '신호 대부분 약함'}[rg] || '';
   // 최근 60일 신호: 종류별 묶어서 이름·횟수·마지막 날만
   const grp = {}; (J.now.recent || []).forEach(e => { const g = grp[e.t] || (grp[e.t] = {n: 0, d: ''}); g.n++; if (e.d > g.d) g.d = e.d; });
   const recent = Object.entries(grp).sort((a, b) => a[1].d < b[1].d ? 1 : -1).map(([t, g]) => `<span style="color:${(EVS[t] || ['', 'var(--fg)'])[1]}">${(EVS[t] || ['•'])[0]}</span> ${t}${g.n > 1 ? ' ×' + g.n : ''} <span class="sub">${fd(g.d).slice(5)}</span>`).join(' · ') || '없음';
   $('recent').innerHTML = `<div><b>지금 국면: <span class="${rg === '상승' ? 'up' : rg === '하락' ? 'down' : ''}">${rg || '–'}</span></b> <span class="sub">${rgMean}</span></div>
-    <div style="margin-top:4px"><b>켜진 신호</b> 바닥 <b class="up">${onUp}</b> · 고점 <b class="down">${onDn}</b>${near.length ? ` · 근접 <b style="color:#c98500">${near.join(', ')}</b>` : ''}</div>
+    <div style="margin-top:4px"><b>켜진 핵심 신호</b> 바닥 <b class="up">${onUp}</b> · 고점 <b class="down">${onDn}</b> <span class="sub">(보조 바닥 ${subUp} · 보조 고점 ${subDn})</span>${near.length ? ` · 근접 <b style="color:#c98500">${near.join(', ')}</b>` : ''}</div>
     <div style="margin-top:4px"><b>최근 60일</b> ${recent}</div>`;
   const board = document.createElement('div'); board.className = 'card'; board.id = 'board';
   board.innerHTML = `<h2>신호판 <span class="sub">— 종류 · 상태 · 과거 성적(코스피200 2010~, 미래정보 없이 검증)</span></h2>
     <div style="overflow:auto"><table><thead><tr><th>신호</th><th style="text-align:left">종류</th><th>상태</th><th style="text-align:left">과거 성적</th></tr></thead><tbody>
-    ${R.map(r => `<tr${r.st === 'on' ? ` style="background:${r.dir === 'down' ? 'rgba(47,111,224,.07)' : 'rgba(224,52,58,.06)'}"` : ''}><td>${r.n}</td><td style="text-align:left">${dchip(r.dir)}${chip(r.unit)}${chip(r.ax)}</td><td>${stc(r.st)}</td><td style="text-align:left" class="sub">${r.p}</td></tr>`).join('')}
+    ${R.map(r => `<tr${r.st === 'on' ? ` style="background:${r.dir === 'down' ? 'rgba(47,111,224,.07)' : 'rgba(224,52,58,.06)'}"` : ''}><td>${r.n}</td><td style="text-align:left">${dchip(r.dir)}${chip(r.unit)}${r.ax !== '시점' ? chip(r.ax) : ''}</td><td>${stc(r.st)}</td><td style="text-align:left" class="sub">${r.p}</td></tr>`).join('')}
     </tbody></table></div>`;
   const nowCard = $('now').closest('.card'); chartCard.after(nowCard); nowCard.after(board);
   if ($('flow')) board.after($('flow'));
