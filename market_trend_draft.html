@@ -167,7 +167,7 @@ const TIER = {}; Object.entries(J.tier || {}).forEach(([k, v]) => { TIER[k] = v.
 const TWHY = k => { const v = (J.tier || {})[k] || (J.tier || {})[{'★ 바닥1': '★ 최종 바닥1', '★ 바닥2': '★ 최종 바닥2', '★ 고점2': '★ 최종 고점2', '★ 고점1': '고점 경고: 월초 외인 현물매도+옵션 콜쏠림', '★ 최종 고점1': '고점 경고: 월초 외인 현물매도+옵션 콜쏠림', '★ 주봉 바닥1': '주봉 ★바닥1'}[k]];
   return v ? `#186 재검증: 20일 ${v.dir === '고점' ? '하락 쪽 ' : ''}초과 ${v.ex > 0 ? '+' : ''}${v.ex}%p (t ${v.t}) · 적중 ${v.hit}% · ${v.n}회 · 2010~17 ${v.p1} / 2018~ ${v.p2}` : ''; };
 const TCOL = {핵심: '#dc2626', 참고: '#c98500', 약함: '#9aa0aa', 무관: '#c0c4cc', '구간 표본 부족': '#7c3aed', '표본 적음': '#c0c4cc'};
-const tchip = n => TIER[n] ? `<span title="${TWHY(n)}" style="display:inline-block;padding:0 5px;margin-left:3px;border-radius:9px;font-size:10.5px;border:1px solid ${TCOL[TIER[n]]};color:${TCOL[TIER[n]]};cursor:help">${TIER[n]}</span>` : '';
+const tchip = n => TIER[n] ? `<span class="tier" title="${TWHY(n)}" style="display:inline-block;padding:0 5px;margin-left:3px;border-radius:9px;font-size:10.5px;border:1px solid ${TCOL[TIER[n]]};color:${TCOL[TIER[n]]};cursor:help">${TIER[n]}</span>` : '';
 document.getElementById('legend').innerHTML = Object.entries(EVS).map(([k, [s, c]]) => `<span data-k="${k}" style="cursor:pointer;opacity:${SHOW.has(k) ? 1 : .35}"><b style="color:${c};font-size:${SIZE[k] ? SIZE[k] * 0.8 : 13}px">${s}</b>${k}${tchip(k)}${VERIFIED.has(k) && !TIER[k] ? ' <b style="color:#16a34a;font-size:10px">검증✓</b>' : ''}${NOTE[k] ? ` <b title="${NOTE[k]}" style="color:#9aa0aa;font-size:10px">참고</b>` : ''}</span>`).join('') +
   (!FULL ? '' : J.lvl ? ['up', 'dn'].map(t => `<span>${t === 'up' ? '상승장' : '하락장'}${t === 'up' ? ' 힘' : ''} ` + (t === 'up' ? [1, 2, 3] : [1]).map(l => `<i title="${['', '강', '중', '약'][l]}" style="display:inline-block;width:14px;height:10px;background:var(--${t}${t === 'up' ? l : 2});border:1px solid var(--line);margin-left:2px"></i>`).join('') + (t === 'up' ? ' 강→약' : '') + '</span>').join('') + '<span class="sub">상승장: 최근 60일 고점 신호가 3·4종류↑ 쌓이면 옅어짐(방향 참고용) · 하락장: 단일 색(하락장 힘 구분은 분할 검증 실패)</span>' :
   '<span><i style="display:inline-block;width:14px;height:10px;background:var(--upbg);border:1px solid var(--line)"></i>' + (true ? '시장추세(매월) ▲ 달' : '상승 추세') + '</span><span><i style="display:inline-block;width:14px;height:10px;background:var(--dnbg);border:1px solid var(--line)"></i>' + (true ? '시장추세(매월) ▼ 달 (■ 관망 달은 배경 없음)' : '하락 추세') + '</span>');
@@ -388,7 +388,7 @@ if (true) (() => {
   const chartCard = $('chart').closest('.card');
   chartCard.querySelectorAll('.sub').forEach(x => { if (/마우스 휠/.test(x.textContent)) hide(x); });
   hide($('subcap')); hide($('sub'));
-  document.querySelectorAll('#legend span[data-k] b + b, #legend span[data-k] span').forEach(hide);  // 3회차 점검: 범례의 '검증✓·참고' 꼬리표 숨김(신호판에 성적 있음)
+  document.querySelectorAll('#legend span[data-k] b + b, #legend span[data-k] span:not(.tier)').forEach(hide);  // 2026-11-30: #186 등급 칩은 남김  // 3회차 점검: 범례의 '검증✓·참고' 꼬리표 숨김(신호판에 성적 있음)
   $('legend').style.gap = '4px 10px';
   $('hd').after(chartCard);
   // 신호판 행: 이름 · 종류(방향·봉·축) · 상태 · 성적
