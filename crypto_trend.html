@@ -104,7 +104,7 @@ function renderBoard(){
   document.getElementById('bsub').textContent = `— ${TFN[TF]}${X.partial && X.partial[TF] ? '(마지막 봉 진행 중 — 신호 잠정)' : ''} · 통계 검증 통과만${WEAK ? ' + 참고(약함·반대)' : ''} (지표 100여 개 전부 검증 #170·#172) · 다른 자산 = 일봉 SOX·BTC·ETH·S&P500·나스닥 중 같은 방향 자산 수`;
   document.getElementById('board').innerHTML = `<tr><th>신호</th><th style="text-align:left">종류</th><th>상태</th><th>판정</th><th style="text-align:left">성적</th><th>다른 자산</th></tr>` +
     BD.filter(b => PASSV.includes(b.v) || WEAK).slice().sort((a,b) => vord(a.v)-vord(b.v) || ord[a.st]-ord[b.st]).map(b => `<tr><td>${b.n}</td><td style="text-align:left">${chip(b.dir, b.dir==='고점'?'#2f6fe0':'#e0343a')}${chip(b.unit)}${chip(b.ax)}</td><td>${stc(b)}</td><td style="color:${vcol(b.v)}">${b.v}</td><td style="text-align:left" class="sub">${b.perf}</td><td class="sub">${b.glob == null ? '–' : b.glob + '/5'}</td></tr>`).join('') +
-    (BD.filter(b => PASSV.includes(b.v)).length ? '' : `<tr><td colspan="6" class="sub" style="text-align:left">이 ${TFN[TF]}에서 통계 검증을 통과한 지표 없음</td></tr>`) + (WEAK ? '' : `<tr><td colspan="6" class="sub" style="text-align:left"><u style="cursor:pointer" onclick="WEAK=true;renderBoard();show(cur)">참고: 약함·반대 ${BD.filter(b => WEAKV.includes(b.v)).length}개 보기</u></td></tr>`);
+    (BD.filter(b => PASSV.includes(b.v)).length ? '' : `<tr><td colspan="6" class="sub" style="text-align:left">이 ${TFN[TF]}에서 통계 검증을 통과한 지표 없음</td></tr>`) + (WEAK || !BD.filter(b => WEAKV.includes(b.v)).length ? '' : `<tr><td colspan="6" class="sub" style="text-align:left"><u style="cursor:pointer" onclick="WEAK=true;renderBoard();show(cur)">참고: 약함·반대 ${BD.filter(b => WEAKV.includes(b.v)).length}개 보기</u></td></tr>`);
 }
 function render(){
   const N = X.now, C = N.cyc.cur || {}, Y = N.cyc;
