@@ -166,6 +166,8 @@ const TIER = {}; Object.entries(J.tier || {}).forEach(([k, v]) => { TIER[k] = v.
  ['★ 주봉 바닥1', '주봉 ★바닥1']].forEach(([a, b]) => { if (TIER[b]) TIER[a] = TIER[b]; });
 const TWHY = k => { const v = (J.tier || {})[k] || (J.tier || {})[{'★ 바닥1': '★ 최종 바닥1', '★ 바닥2': '★ 최종 바닥2', '★ 고점2': '★ 최종 고점2', '★ 고점1': '고점 경고: 월초 외인 현물매도+옵션 콜쏠림', '★ 최종 고점1': '고점 경고: 월초 외인 현물매도+옵션 콜쏠림', '★ 주봉 바닥1': '주봉 ★바닥1'}[k]];
   return v ? `#186 재검증: 20일 ${v.dir === '고점' ? '하락 쪽 ' : ''}초과 ${v.ex > 0 ? '+' : ''}${v.ex}%p (t ${v.t}) · 적중 ${v.hit}% · ${v.n}회 · 2010~17 ${v.p1} / 2018~ ${v.p2}` : ''; };
+const KEEP = k => { const t = TIER[k]; return !t || t === '핵심' || t === '참고' || /^인간지표/.test(k); };  // 2026-11-30 사용자: 무관은 안 씀 · 약함은 군집으로만(표시 안 함) · 참고·핵심만 · 인간지표는 표본 부족이어도 유지
+if (true) Object.keys(EVS).forEach(k => { if (!KEEP(k)) { delete EVS[k]; SHOW.delete(k); } });
 const TCOL = {핵심: '#dc2626', 참고: '#c98500', 약함: '#9aa0aa', 무관: '#c0c4cc', '구간 표본 부족': '#7c3aed', '표본 적음': '#c0c4cc'};
 const tchip = n => TIER[n] ? `<span class="tier" title="${TWHY(n)}" style="display:inline-block;padding:0 5px;margin-left:3px;border-radius:9px;font-size:10.5px;border:1px solid ${TCOL[TIER[n]]};color:${TCOL[TIER[n]]};cursor:help">${TIER[n]}</span>` : '';
 document.getElementById('legend').innerHTML = Object.entries(EVS).map(([k, [s, c]]) => `<span data-k="${k}" style="cursor:pointer;opacity:${SHOW.has(k) ? 1 : .35}"><b style="color:${c};font-size:${SIZE[k] ? SIZE[k] * 0.8 : 13}px">${s}</b>${k}${tchip(k)}${VERIFIED.has(k) && !TIER[k] ? ' <b style="color:#16a34a;font-size:10px">검증✓</b>' : ''}${NOTE[k] ? ` <b title="${NOTE[k]}" style="color:#9aa0aa;font-size:10px">참고</b>` : ''}</span>`).join('') +
@@ -404,6 +406,7 @@ if (true) (() => {
   if (J.axes3) { R.push({ n: '세 축 모두 위', dir: 'up', unit: '일봉', ax: '종합', st: J.axes3.all3 ? 'on' : 'off', p: '20일 +4.38%(71%)' });
     R.push({ n: '두 축 이상 아래', dir: 'down', unit: '일봉', ax: '종합', st: J.axes3.dn2 ? 'on' : 'off', p: '10일 −1.36%(하락 66%)' }); }
   if (F.ics) R.push({ n: '개인 콜 매도 쏠림', dir: 'up', unit: '일봉', ax: '수급', st: F.ics.on ? 'on' : 'off', p: '3일 +0.78%(68%) · 단타' });
+  for (let i = R.length - 1; i >= 0; i--) if (!KEEP(R[i].n)) R.splice(i, 1);  // 2026-11-30 #186: 무관·약함은 신호판에서도 뺌(약함은 군집 카드에서 셈)
   const ord = {on: 0, near: 1, off: 2};
   R.sort((a, b) => ord[a.st] - ord[b.st] || (a.ax === '종합' ? -1 : 0) - (b.ax === '종합' ? -1 : 0));
   const chip = (t, c) => `<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:9px;font-size:11.5px;border:1px solid ${c || 'var(--line)'};${c ? 'color:' + c : ''}">${t}</span>`;
