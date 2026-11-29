@@ -396,6 +396,10 @@ if (true) (() => {
     const lv2 = Q.u >= Q.q5 ? '<b style="color:#9333ea">강한 군집(5년 99%↑)</b>' : Q.u >= Q.q1 ? '<b style="color:#c98500">군집(1년 97.5%↑)</b>' : '<span class="sub">군집 아님</span>';
     kc.innerHTML = `<h2>바닥 신호 군집 <span class="sub">— 약한 신호도 몰리면 (#177, 처음 보는 자료로 검증)</span></h2><div class="kpis">
       <div class="kpi"><div class="sub">대시보드 바닥 신호 종류(최근 10일)</div><b>${Q.n}종</b> ${lv}<div class="sub">${Q.types.join(' · ') || '없음'}</div><div class="sub">과거: 3종↑ 20일 +2.4%(상승 66%) · 4종↑ +3.4%(69%), 하락 국면 +3.7%p — 약함</div></div>
+      ${(() => { const CORE = ['★ 최종 바닥1','★ 최종 바닥2','인간지표 H1 투매일','인간지표 H2 공포 항복','세 축 모두 위'], REF = ['바닥 상승 시그널','바닥에서 상승 전환','단기 반등 예상','추세 전환(→상승)','개인 콜 매도 쏠림'];
+        const c1 = Q.types.some(t => CORE.includes(t)), r1 = Q.types.some(t => REF.includes(t)), k1 = Q.n >= 3 || Q.u >= Q.q1;
+        const st = c1 && k1 ? '<b class="up">핵심 + 군집 — 가장 확실한 바닥 자리</b>' : k1 ? '<b style="color:#c98500">군집 — 바닥 근처 가능성(넓은 그물)</b>' : c1 ? '<b style="color:#c98500">핵심만</b>' : '<span class="sub">' + (r1 ? '참고 신호만 — 바닥 자리 아님' : '신호 없음') + '</span>';
+        return `<div class="kpi"><div class="sub">조합 판독 (#178, 2010~ 바닥 21개)</div><b style="font-size:16px">${st}</b><div class="sub">핵심 ${c1 ? '●' : '○'} · 군집 ${k1 ? '●' : '○'} · 참고 ${r1 ? '●' : '○'}</div><div class="sub">과거: 군집만 = 바닥 90% 잡음·적중 2.7배 · 핵심+군집 = 적중 2.9배·20일 +2.7%(75%) · 핵심만 57%·1.8배 · 참고만 1.2배</div></div>`; })()}
       <div class="kpi"><div class="sub">가격·거래량 지표 약 100개(최근 10일)</div><b>${Q.u}개</b> ${lv2}<div class="sub">1년 중 ${Q.p1}% · 5년 중 ${Q.p5}% · 기준 1년 97.5% ${Q.q1}개 / 5년 99% ${Q.q5}개</div><div class="sub">과거: 1년 97.5% 20일 +1.8%(63%) · 5년 99% +3.8%(71%) — 약함</div></div></div>`;
     board.after(kc); }
   if ($('flow')) board.after($('flow'));

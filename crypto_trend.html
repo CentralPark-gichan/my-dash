@@ -76,12 +76,14 @@ ch.priceScale('clu').applyOptions({scaleMargins:{top:0.84, bottom:0.0}, visible:
 const c95 = ch.addLineSeries({color:'#c98500', lineWidth:1, lineStyle:2, priceScaleId:'clu', priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
 const c99 = ch.addLineSeries({color:'#9333ea', lineWidth:1, lineStyle:2, priceScaleId:'clu', priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
 function drawClu(){
-  const on = TF === 'D' && cur === X.key && X.clu_line && X.clu_line.length;  // 점검: 상품 차트에서 지수 군집 자료가 시간축을 1994년까지 늘리던 문제
+  const on = TF === 'D' && X.clu_line && X.clu_line.length;
+  const tset = new Set(X.chart.D[cur].map(b => b[0]));  // 2026-11-29: 상품(KORU·SOXL·SOXS) 차트에도 지수 군집을 그 상품 날짜만큼만(시간축 늘어남 방지)
+  const CL = (X.clu_line || []).filter(r => tset.has(r[0]));
   document.getElementById('clulg').innerHTML = on ? '차트 위 = 가격 · 가운데 = 거래량 · 아래 = <span style="color:#e0343a">■</span> 바닥 군집 세기(켜진 바닥 지표 수) · <span style="color:#c98500">┅</span> 1년 97.5% 선(군집) · <span style="color:#9333ea">┅</span> 5년 99% 선(강한 군집, 보라 막대) — 일봉에서만' : '';
   if (!on) { cuL.setData([]); c95.setData([]); c99.setData([]); return; }
-  cuL.setData(X.clu_line.map(r => ({time:r[0], value:r[1], color: r[3] != null && r[1] >= r[3] ? 'rgba(147,51,234,.95)' : r[2] != null && r[1] >= r[2] ? 'rgba(224,52,58,.9)' : 'rgba(224,52,58,.3)'})));
-  c95.setData(X.clu_line.filter(r => r[2] != null).map(r => ({time:r[0], value:r[2]})));
-  c99.setData(X.clu_line.filter(r => r[3] != null).map(r => ({time:r[0], value:r[3]})));
+  cuL.setData(CL.map(r => ({time:r[0], value:r[1], color: r[3] != null && r[1] >= r[3] ? 'rgba(147,51,234,.95)' : r[2] != null && r[1] >= r[2] ? 'rgba(224,52,58,.9)' : 'rgba(224,52,58,.3)'})));
+  c95.setData(CL.filter(r => r[2] != null).map(r => ({time:r[0], value:r[2]})));
+  c99.setData(CL.filter(r => r[3] != null).map(r => ({time:r[0], value:r[3]})));
 }
 function renderClu(){
   const Q = X.clu; if (!Q) { document.getElementById('cluc').style.display = 'none'; return; }
