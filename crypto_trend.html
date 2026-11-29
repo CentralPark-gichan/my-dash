@@ -13,7 +13,7 @@ h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:0 0 8px}.sub{color:v
 .seg button{border:1px solid var(--line);background:transparent;color:var(--fg);padding:5px 10px;border-radius:7px;cursor:pointer;margin:0 4px 4px 0;font-size:13px}.seg button.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}.chip{display:inline-block;padding:0 6px;margin-right:3px;border-radius:9px;font-size:11.5px;border:1px solid var(--line)}
-details.card summary{cursor:pointer;font-size:16px}.mk{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;margin:4px 0 6px}.mk span{cursor:pointer;white-space:nowrap}.mk span.off{opacity:.3}#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;display:none;z-index:9;max-width:340px;line-height:1.5}#chart{height:440px}#vol{height:110px}#clu{height:110px}#asset{margin-bottom:6px}
+details.card summary{cursor:pointer;font-size:16px}.mk{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;margin:4px 0 6px}.mk span{cursor:pointer;white-space:nowrap}.mk span.off{opacity:.3}#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;display:none;z-index:9;max-width:340px;line-height:1.5}#chart{height:620px}#vol,#clu{display:none}#asset{margin-bottom:6px}
 </style></head><body><div class="wrap">
 <nav><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="monthly_trend.html">시장추세(매월)</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html" class="on">시장추세(가상자산)</a></nav>
 <h1>시장추세(가상자산)</h1><div class="sub" id="hd"></div>
@@ -33,12 +33,13 @@ const fd = d => d ? `${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6)}` : '', f1 = v
 const nf = v => v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : v >= 10 ? (+v).toFixed(2) : (+v).toPrecision(4);
 const dark = matchMedia('(prefers-color-scheme: dark)').matches;
 const opt = {layout:{background:{color:'transparent'},textColor:dark?'#cfd3dc':'#333'},grid:{vertLines:{color:dark?'#232733':'#eee'},horzLines:{color:dark?'#232733':'#eee'}},rightPriceScale:{borderVisible:false,autoScale:true},timeScale:{borderVisible:false}};
-const ch = LightweightCharts.createChart(document.getElementById('chart'), {...opt, autoSize:true});
-const vc = LightweightCharts.createChart(document.getElementById('vol'), {...opt, autoSize:true, timeScale:{visible:false}});
+const ch = LightweightCharts.createChart(document.getElementById('chart'), {...opt, autoSize:true, timeScale:{borderVisible:false, minBarSpacing:0.02}});  // minBarSpacing: '전체'가 6년만 보이던 문제(기본 0.5px 제한)
+ch.priceScale('right').applyOptions({scaleMargins:{top:0.03, bottom:0.36}});
 const cs = ch.addCandlestickSeries({upColor:'#e0343a',downColor:'#2f6fe0',borderVisible:false,wickUpColor:'#e0343a',wickDownColor:'#2f6fe0'});
 const l50 = ch.addLineSeries({color:'#f08c00',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
 const l200 = ch.addLineSeries({color:'#7c3aed',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
-const vs = vc.addHistogramSeries({priceFormat:{type:'volume'},color:'#888'});
+const vs = ch.addHistogramSeries({priceFormat:{type:'volume'}, color:'#888', priceScaleId:'vol', priceLineVisible:false, lastValueVisible:false});
+ch.priceScale('vol').applyOptions({scaleMargins:{top:0.66, bottom:0.18}, visible:false});
 let X = A[0], cur = X.key, lines = [], curR = 250, logm = false, TF = 'D';
 const TFN = {D:'일봉', W:'주봉', M:'월봉'}, RNG = {D:[[125,'6개월'],[250,'1년'],[750,'3년'],[20000,'전체']], W:[[52,'1년'],[156,'3년'],[520,'10년'],[5000,'전체']], M:[[36,'3년'],[120,'10년'],[1000,'전체']]};
 const sma = (B, n) => { const out = []; let s = 0; for (let i = 0; i < B.length; i++) { s += B[i][4]; if (i >= n) s -= B[i-n][4]; if (i >= n-1) out.push({time:B[i][0], value:s/n}); } return out; };
@@ -70,18 +71,15 @@ ch.subscribeCrosshairMove(p => { if (!p || !p.time || !p.point) { tip.style.disp
   tip.innerHTML = `<b>${t}</b>` + (cur !== X.key ? ` <span class="sub">(${X.label} 신호)</span>` : '') + '<br>' + L.map(s => `<b style="color:${sym(s)}">${s.d < 0 ? '▼' : '▲'}</b> ${s.n} <span class="sub">— ${s.v} · ${s.p}</span>`).join('<br>');
   tip.style.display = 'block'; tip.style.left = Math.min(r.left + p.point.x + 14, innerWidth - 350) + 'px'; tip.style.top = (r.top + p.point.y + 14) + 'px'; });
 
-const cc = LightweightCharts.createChart(document.getElementById('clu'), {...opt, autoSize:true, timeScale:{visible:false}});
-const cuL = cc.addHistogramSeries({color:'rgba(224,52,58,.55)', priceLineVisible:false, lastValueVisible:true});
-const c95 = cc.addLineSeries({color:'#c98500', lineWidth:1, lineStyle:2, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
-ch.timeScale().subscribeVisibleLogicalRangeChange(() => { const r = ch.timeScale().getVisibleRange(); if (r) try { cc.timeScale().setVisibleRange(r); } catch (e) {} });
+const cuL = ch.addHistogramSeries({color:'rgba(224,52,58,.55)', priceScaleId:'clu', priceLineVisible:false, lastValueVisible:false});
+ch.priceScale('clu').applyOptions({scaleMargins:{top:0.84, bottom:0.0}, visible:false});
+const c95 = ch.addLineSeries({color:'#c98500', lineWidth:1, lineStyle:2, priceScaleId:'clu', priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false});
 function drawClu(){
   const on = TF === 'D' && X.clu_line && X.clu_line.length;
-  document.getElementById('clu').style.display = on ? '' : 'none';
-  document.getElementById('clulg').innerHTML = on ? '<span style="color:#e0343a">■</span> 바닥 군집 세기(켜진 바닥 지표 수) · <span style="color:#c98500">┅</span> 1년 95% 선(넘으면 군집) — 일봉에서만' : '';
-  if (!on) return;
+  document.getElementById('clulg').innerHTML = on ? '차트 위 = 가격 · 가운데 = 거래량 · 아래 = <span style="color:#e0343a">■</span> 바닥 군집 세기(켜진 바닥 지표 수) · <span style="color:#c98500">┅</span> 1년 95% 선(넘으면 군집, 일봉에서만)' : '';
+  if (!on) { cuL.setData([]); c95.setData([]); return; }
   cuL.setData(X.clu_line.map(r => ({time:r[0], value:r[1], color: r[2] != null && r[1] >= r[2] ? 'rgba(224,52,58,.9)' : 'rgba(224,52,58,.35)'})));
   c95.setData(X.clu_line.filter(r => r[2] != null).map(r => ({time:r[0], value:r[2]})));
-  const r = ch.timeScale().getVisibleRange(); if (r) try { cc.timeScale().setVisibleRange(r); } catch (e) {}
 }
 function renderClu(){
   const Q = X.clu; if (!Q) { document.getElementById('cluc').style.display = 'none'; return; }
@@ -111,8 +109,8 @@ function show(tk){
   setRange(curR);
 }
 function setRange(n){ curR = n; const B = X.chart[TF][cur]; const a = B[Math.max(0, B.length - Math.min(n, B.length))][0], b = B[B.length-1][0];
-  ch.priceScale('right').applyOptions({autoScale:true, mode: logm ? 1 : 0}); vc.priceScale('right').applyOptions({autoScale:true});
-  ch.timeScale().setVisibleRange({from:a,to:b}); vc.timeScale().setVisibleRange({from:a,to:b});
+  ch.priceScale('right').applyOptions({autoScale:true, mode: logm ? 1 : 0});
+  ch.timeScale().setVisibleRange({from:a,to:b});
   document.querySelectorAll('#rng button').forEach(x => x.classList.toggle('on', +x.dataset.n === n)); }
 const drawRng = () => { document.getElementById('rng').innerHTML = RNG[TF].map(([n,l]) => `<button data-n="${n}">${l}</button>`).join(''); };
 document.getElementById('tf').innerHTML = Object.entries(TFN).map(([k,l]) => `<button data-t="${k}"${k==='D'?' class="on"':''}>${l}</button>`).join('');
@@ -122,7 +120,7 @@ document.getElementById('sc').innerHTML = '<button id="logb">로그</button>';
 document.getElementById('logb').onclick = e => { logm = !logm; e.target.classList.toggle('on', logm); setRange(curR); };
 document.getElementById('rng').onclick = e => { const b = e.target.closest('button'); if (b) setRange(+b.dataset.n); };
 document.getElementById('tk').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); };
-ch.timeScale().subscribeVisibleLogicalRangeChange(r => { if (r) vc.timeScale().setVisibleLogicalRange(r); });
+
 const chip = (t, c) => `<span class="chip" style="${c ? 'color:' + c + ';border-color:' + c : ''}">${t}</span>`;
 const stc = b => b.st === 'on' ? '<b class="up">● 켜짐</b>' : b.st === 'recent' ? `<b style="color:#c98500">◐ 최근 ${fd(b.last).slice(5)}</b>` : b.st === 'near' ? '<b style="color:#c98500">◐ 근접</b>' : '<span class="sub">○</span>';
 const vcol = v => (v || '').includes('통과') ? '#16a34a' : v === '약함' ? '#c98500' : v === '반대' ? '#9333ea' : 'var(--sub)';
