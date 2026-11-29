@@ -14,8 +14,22 @@ h1{font-size:22px;margin:6px 0 2px}h2{font-size:17px;margin:0 0 8px}.sub{color:v
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}.chip{display:inline-block;padding:0 6px;margin-right:3px;border-radius:9px;font-size:11.5px;border:1px solid var(--line)}
 details.card summary{cursor:pointer;font-size:16px}.mk{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;margin:4px 0 6px}.mk span{cursor:pointer;white-space:nowrap}.mk span.off{opacity:.3}#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;display:none;z-index:9;max-width:340px;line-height:1.5}#chart{height:620px}#vol,#clu{display:none}#asset{margin-bottom:6px}
-</style></head><body><div class="wrap">
-<nav><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="monthly_trend.html">시장추세(매월)</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html" class="on">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a></nav>
+</style><style id="mdtop-css">
+.mdtop{--md-panel:#ffffff;--md-ink:#101828;--md-sub:#475467;--md-line:#eaecf0;--md-hover:#f5f6fa;--md-acc:#4f46e5;--md-acc-soft:#eef0ff;
+ position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--md-panel) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--md-line);
+ font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;margin:0 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}}
+:root[data-theme="dark"] .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}
+.mdtop .in{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+.mdtop .brand{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--md-ink)}
+.mdtop .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--md-acc),#9a8cff);display:inline-block}
+.mdtop nav.mdnav{display:flex;gap:2px;flex-wrap:wrap;margin:0}
+.mdtop nav.mdnav a{padding:6px 12px;border-radius:8px;color:var(--md-sub);text-decoration:none;font-size:13.5px;font-weight:500;background:none}
+.mdtop nav.mdnav a:hover{background:var(--md-hover)}
+.mdtop nav.mdnav a.on{background:var(--md-acc-soft);color:var(--md-acc);font-weight:700}
+@media (max-width:700px){.mdtop nav.mdnav a{padding:5px 8px;font-size:12.5px}}
+</style></head><body><div class="mdtop"><div class="in"><div class="brand"><i></i>My Dash</div><nav class="mdnav"><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="monthly_trend.html">시장추세(매월)</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html" class="on">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a></nav></div></div><div class="wrap">
+
 <h1>시장추세(가상자산)</h1><div class="sub" id="hd"></div>
 <div class="seg" id="asset"></div>
 <div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="seg" id="tk"></span><span><span class="seg" id="tf"></span><span class="seg" id="rng"></span><span class="seg" id="sc"></span></span></div>
