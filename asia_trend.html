@@ -138,7 +138,7 @@ function renderBoard(){
 }
 function render(){
   const N = X.now, C = N.cyc.cur || {}, Y = N.cyc;
-  document.getElementById('hd').textContent = `기준 ${fd(N.date)} 종가(미국 시각) · 매일 자동 갱신`;
+  document.getElementById('hd').textContent = `기준 ${fd(N.date)} 종가(${['TWII', 'N225'].includes(X.key) ? '현지' : ['BTC', 'ETH'].includes(X.key) ? 'UTC' : '미국'} 시각) · 매일 자동 갱신`;
   document.getElementById('tk').innerHTML = X.inst.map(k => `<button data-k="${k}">${k === X.key ? X.label : k}</button>`).join('');
   document.getElementById('kpi').innerHTML = [
     [X.label, nf(N.px), `최고 ${nf(N.hi)}(${fd(N.hi_d)}) 대비 ${f1(N.dd)}`],
