@@ -40,7 +40,7 @@ const l50 = ch.addLineSeries({color:'#f08c00',lineWidth:1,priceLineVisible:false
 const l200 = ch.addLineSeries({color:'#7c3aed',lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
 const vs = vc.addHistogramSeries({priceFormat:{type:'volume'},color:'#888'});
 let X = A[0], cur = X.key, lines = [], curR = 250, logm = false, TF = 'D';
-const TFN = {D:'일봉', W:'주봉', M:'월봉'}, RNG = {D:[[125,'6개월'],[250,'1년'],[750,'3년'],[6000,'전체']], W:[[52,'1년'],[156,'3년'],[520,'10년'],[1200,'전체']], M:[[36,'3년'],[120,'10년'],[400,'전체']]};
+const TFN = {D:'일봉', W:'주봉', M:'월봉'}, RNG = {D:[[125,'6개월'],[250,'1년'],[750,'3년'],[20000,'전체']], W:[[52,'1년'],[156,'3년'],[520,'10년'],[5000,'전체']], M:[[36,'3년'],[120,'10년'],[1000,'전체']]};
 const sma = (B, n) => { const out = []; let s = 0; for (let i = 0; i < B.length; i++) { s += B[i][4]; if (i >= n) s -= B[i-n][4]; if (i >= n-1) out.push({time:B[i][0], value:s/n}); } return out; };
 const PASSV = ['확정 통과','통과(주의)'], WEAKV = ['약함','반대'];
 let SHOW = null, TIMEMAP = {}, WEAK = false;
