@@ -479,8 +479,8 @@ if (true) (() => {
         const bg = r[7] ? 'background:rgba(224,52,58,.16);font-weight:700' : r[3] >= 0.6 ? 'background:rgba(224,52,58,.06)' : '';
         return `<td style="${bg}" title="앞 ${Math.round(r[5]*100)}% · 뒤 ${Math.round(r[6]*100)}% · n ${r[4]}">${Math.round(r[3]*100)}%${r[7] ? ' 🔔' : ''}<div class="sub" style="font-size:11px">n${r[4]}</div></td>`; }).join('') + '</tr>').join('') + '</tbody></table></div>';
     const L = (J.dxl || []).slice().reverse();
-    xc.innerHTML = `<summary><b>오늘 고가·저가 확정 확률</b> <span class="sub">— 그때까지 당일 고가(저가)가 마감까지 안 깨질 확률 · 1년 근월물 선물 244일 · 🔔 칸 들어가면 장중 텔레그램</span></summary>
-      <div class="sub">읽는 법: 예) 12시에 선물이 그때까지 고가보다 1.5% 넘게 아래면 → 그 고가가 오늘 고가로 남을 확률 97% · 🔔 = 앞(~6/11)·뒤 두 구간 모두 80%↑ · 칸에 마우스 = 앞/뒤</div>
+    xc.innerHTML = `<summary><b>오늘 고가·저가 확정 확률</b> <span class="sub">— 그때까지 당일 고가(저가)가 마감까지 안 깨질 확률 · 1년 근월물 선물 244일 · ⚠ 방향 우위 없음(H31) → 텔레그램 끔, 기록만</span></summary>
+      <div style="background:rgba(224,52,58,.08);padding:6px 8px;border-radius:6px;margin-bottom:6px"><b>⚠ 12/13 재검증(H31, 사용자 기준 '신호 시점 가격 대비 종가')</b>: 🔔 칸에서도 15:20 종가가 신호 시점보다 낮은 비율 54% = 평소 54% → <b>방향 우위 없음</b>. 이 표는 '오늘 고가·저가가 다시 깨지나'만 알려줌 · 후보 1칸: 13:30~15:00 고가 1~1.5% 아래 → 65% vs 52%(앞63·뒤66, 다중비교 미통과) · 텔레그램 끔, 1/30 재검증</div><div class="sub">읽는 법: 예) 12시에 선물이 그때까지 고가보다 1.5% 넘게 아래면 → 그 고가가 오늘 고가로 남을 확률 97% · 🔔 = 앞(~6/11)·뒤 두 구간 모두 80%↑ · 칸에 마우스 = 앞/뒤</div>
       ${tbl('hi', '고가 확정 (이후 더 안 오름)')}${tbl('lo', '저가 확정 (이후 더 안 내림)')}
       <div class="sub" style="margin-top:8px;line-height:1.7">· 지난 15일 장중 재생: 알림 22번 중 21번 맞음(11/23 고가 1pt 차이로 갱신, 11/26 저가 갱신) · 전환점을 다 맞히는 게 아니라 '오늘 고점·저점이 이미 나왔나'만 확인<br>
       · 오전(~10:30)엔 1.5% 내려와도 61%뿐 → 오전 고점 단정 금지 · 12시 이후 1%↑ 떨어져 있으면 대체로 확정<br>
