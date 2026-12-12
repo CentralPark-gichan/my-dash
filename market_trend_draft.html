@@ -474,14 +474,14 @@ if (true) (() => {
   // 2026-12-13 사용자 '실시간 옵션 데이터도 바닥·고점 맞출 수 있는지' + '외국인 막판 선물 매수 → 야간' — 장중 참고 카드(전진 기록 중, 확정 아님)
   if (true) { const ic = document.createElement('details'); ic.className = 'card'; ic.id = 'intradaycard';
     const L = J.late || [], fin = L.filter(r => r.nr != null), grp = (f) => { const x = fin.filter(f); return x.length ? `${x.length}회 · 야간 상승 ${x.filter(r => r.nr > 0).length} · 평균 ${(x.reduce((a, r) => a + r.nr, 0) / x.length).toFixed(2)}%` : '없음'; };
-    const O = [['동가 H5 휩쏘 (월물)', '고점', '10', '80% vs 32%', '앞 100% / 뒤 50%', '유망 · 1년 검증 채택(약~중)'], ['동가 H1 (월물)', '고점', '7', '71% vs 32%', '67 / 75', '유망(표본 부족)'],
-      ['peak_warn v2 (표본 내 정의)', '저점', '8', '88% vs 29%', '80 / 100', '유망 · 전진 채점'], ['동가 H5 (월물)', '저점', '13', '54% vs 29%', '20 / 75', '불안정'],
-      ['미결 최대 풋 행사가 터치', '저점', '15', '47% · 극점 근접 67% vs 29%', '80 / 30', '저점 위치만 잘 짚음'], ['호가 신호(S1~S4)·숏커버·반등 분위기·peak_warn 고점', '양쪽', '8~49', '12~40%', '—', '우위 없음·일부 반대']];
+    const O = [['동가 H5 휩쏘 (월물)', '고점', '10', '80% vs 32%', '앞 100% / 뒤 50%', '유망 · 1년 검증 채택(약~중)'], ['동가 H1 (월물)', '고점·저점', '7·6', '71%·67% vs 32·29%', '67 / 75', '유망(표본 부족)'],
+      ['H27 30분 최고 + 금투 선물 매도', '고점', '15(뒤)', '47% vs 가격만 22%', '38 / 47', '유망(표본 작음) · 12/14 알림 시작'], ['H27 30분 최고 + 호가 매수잔량', '고점', '17(뒤)', '35% vs 22%', '38 / 35', '유망(표본 작음) · 12/14 알림 시작'],
+      ['peak_warn v2 (표본 내 정의)', '저점', '8', '88% vs 29%', '80 / 100', '유망 · 전진 채점'], ['미결 최대 풋 행사가 터치', '저점 위치', '15', '실제 저점 ±10분 67%', '80 / 30', '위치만 잘 짚음']];
     ic.innerHTML = `<summary><b>참고: 장중 실시간 데이터 신호</b> <span class="sub">— 옵션 고점·저점 채점 · 외국인 막판 선물 → 야간 · 수집 기간 짧음(전진 기록 중) · 눌러서 펼치기</span></summary>
       <div><b>① 실시간 옵션으로 고점·저점 맞히기</b> <a href="intraday_signals_chart.html">→ 일자별 15분봉 신호 지도</a> <span class="sub">(11/23~12/10 14일 · 신호 뒤 60분 안 ±5/3pt 먼저 닿기 · 기준 = 아무 분)</span></div>
       <div style="overflow:auto"><table><thead><tr><th>신호</th><th>쪽</th><th>n</th><th style="text-align:left">적중 vs 기준</th><th>앞/뒤</th><th style="text-align:left">판정</th></tr></thead><tbody>
       ${O.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left">${r[3]}</td><td>${r[4]}</td><td style="text-align:left">${r[5]}</td></tr>`).join('')}</tbody></table></div>
-      <div class="sub" style="margin:4px 0 12px">쓸 만한 건 '시간이 들어간 구조'(동가 돌파 → 지지 → 재시험 → 붕괴)뿐 · 순간값(호가·미결 최대·조건 개수)은 무작위와 같거나 반대 · 14일·신호가 같은 날 몰림 → 확정 아님, 1월 초 재채점</div>
+      <div class="sub" style="margin:4px 0 12px">유의미한 것만 표시 — 호가 S1~S4·숏커버 소진·반등 분위기·위클리 동가·H4·peak_warn 고점은 우위 없음/반대로 뺌 · 전환점은 매일 turn_points_log.csv 에 누적 · 14일·신호가 같은 날 몰림 → 확정 아님, 1월 초 재채점</div>
       <div><b>② 외국인 장 막판(15:15 이후) 선물 순매수 변화 → 그날 야간</b> <span class="sub">(H11 B 전진 기록, 11/23~)</span></div>
       <div class="kpis" style="margin:6px 0"><div class="kpi"><div class="sub">막판 +2,000계약↑</div><b>${grp(r => r.chg >= 2000)}</b></div><div class="kpi"><div class="sub">막판 −2,000계약↓</div><b>${grp(r => r.chg <= -2000)}</b></div><div class="kpi"><div class="sub">나머지</div><b>${grp(r => r.chg > -2000 && r.chg < 2000)}</b></div></div>
       <div style="overflow:auto"><table><thead><tr><th>날짜</th><th>막판 변화(계약)</th><th>최종 순매수</th><th>야간 등락</th></tr></thead><tbody>
