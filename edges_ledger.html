@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검증 장부</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1d2433;--sub:#6b7280;--line:#e5e7eb;--acc:#4f46e5;--th:#f3f4f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--fg:#e8eaf0;--sub:#9aa0aa;--line:#2a2f3a;--th:#1d212a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;font-size:15px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+h1{font-size:21px;margin:4px 0 8px;line-height:1.45}h2{font-size:17px;margin:0 0 10px}.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th{background:var(--th);text-align:left;font-weight:600}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}td:first-child{font-weight:600;min-width:150px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}code{font-size:12.5px}.ok{color:#16a34a}.wa{color:#d97706}p{margin:6px 0}
+</style><style id="mdtop-css">
+.mdtop{--md-panel:#ffffff;--md-ink:#101828;--md-sub:#475467;--md-line:#eaecf0;--md-hover:#f5f6fa;--md-acc:#4f46e5;--md-acc-soft:#eef0ff;
+ position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--md-panel) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--md-line);
+ font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;margin:0 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}}
+:root[data-theme="dark"] .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}
+.mdtop .in{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+.mdtop .brand{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--md-ink)}
+.mdtop .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--md-acc),#9a8cff);display:inline-block}
+.mdtop nav.mdnav{display:flex;gap:2px;flex-wrap:wrap;margin:0}
+.mdtop nav.mdnav a{padding:6px 12px;border-radius:8px;color:var(--md-sub);text-decoration:none;font-size:13.5px;font-weight:500;background:none}
+.mdtop nav.mdnav a:hover{background:var(--md-hover)}
+.mdtop nav.mdnav a.on{background:var(--md-acc-soft);color:var(--md-acc);font-weight:700}
+@media (max-width:700px){.mdtop nav.mdnav a{padding:5px 8px;font-size:12.5px}}
+</style></head><body><div class="mdtop"><div class="in"><div class="brand"><i></i>My Dash</div><nav class="mdnav"><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a><a href="edges_ledger.html" class="on">검증 장부</a></nav></div></div><div class="wrap">
+
+<p class="sub">갱신 2026-12-12 · 원본 second-brain/notes/validated-edges-ledger-001.md · 미래 정보 없음·사전 등록·가짜 선/두 구간 대조를 통과한 것만 A·B에 올림</p>
+<section class="card top"><h1>검증된 것만 모은 장부 (2026-12-12 기준) — 방향은 수급·극단 신호, 레벨은 판가름 지도, 진입은 반응 구조(H5)</h1>
+<section class="card"><h2>A. 방향 (며칠~한 달) — 검증 통과</h2>
+<div class="tw"><table><thead><tr><th>신호</th><th>조건</th><th>성적</th><th>근거</th></tr></thead><tbody><tr><td>세 축 모두 위</td><td>가격(월 기준가)·수급·공포 세 축 위</td><td>K200 20일 +4.38% · 71%</td><td>project-three-axes-signal</td></tr><tr><td>두 축 이상 아래 (진입일)</td><td></td><td>10일 −1.36% · 하락 66%</td><td>〃</td></tr><tr><td>★바닥1</td><td>외인 현물 5일 순매수 전환 + 외인 옵션 하락베팅 극단</td><td>36회, 20일 +4.16% · 75%, 3분할 초과 +4.7~6.2%p</td><td>index-signal-final4-001</td></tr><tr><td>★바닥2</td><td>20일 신저가 뒤 반등 + 외인 선물 20일 하위10%</td><td>23회, 10일 +3.31% · 87%</td><td>〃</td></tr><tr><td>주봉 ★바닥1</td><td></td><td>4주 +5.4% · 12주 +13.4%</td><td>〃</td></tr><tr><td>★고점1 (유일한 하락형)</td><td>상승추세 중 월초 3일 외인 현물 매도 + 콜 쏠림</td><td>16회, 20일 −2.69% · 하락 75% (표본 작음)</td><td>market-signal-scorecard-001</td></tr><tr><td>월시가·전월종가 둘 다 위로 돌파 (그달 첫)</td><td>종가 기준</td><td>10일 +1.32% · 65% (대조 +0.40% · 55%), n100, 두 구간</td><td>open-close-sr-intraday-001 (11강)</td></tr><tr><td>월초 수급 판정 ▲</td><td>월초 3일 외인 매수 특이 또는 개인 매도 특이</td><td>▲ 달 20일 +0.85% / +2.98% (두 구간 같은 방향)</td><td>month-start-flow-call-001</td></tr><tr><td>하락장 + 바닥 종류 2개 이상</td><td></td><td>60일 안 상승장 전환 79~84%</td><td>index-signal-final4-001</td></tr><tr><td>상승장 + 고점 종류 3개 이상 누적</td><td></td><td>60일 +0.6%(평소 +6~11%), 낙폭 −7.8%, 세 구간 일관</td><td>〃</td></tr><tr><td>상승장 속 바닥 신호 = 눌림</td><td></td><td>20일 +2.1% · 67%</td><td>〃</td></tr></tbody></table></div>
+<p>통계(사후 계산, 사전 등록 아님): 외국인 현물 6일+ 연속 순매도 → 다음 5일 합 순매도 77% (n359, 두 구간 73/81, 기준 49%) — 2026-12-12.</p>
+</section><section class="card"><h2>B. 장중 (사용자 우위 10~15분)</h2>
+<div class="tw"><table><thead><tr><th>신호</th><th>성적</th><th>상태</th></tr></thead><tbody><tr><td>동가 H5 휩쏘 (돌파 → 15분 지지 → 재시험 → 붕괴)</td><td>1년: 고점 60% · 저점 61% (기준 46~50%) / 실시간 12일 고점 78% vs 33%</td><td><span class="ok">✅</span> 유일하게 쓸 만한 장중 신호</td></tr><tr><td>꺾인 뒤 추가 연장폭</td><td>−0.6% 확인 뒤 중앙 +0.45%, 75% 1%, 90% 1.7%</td><td>목표·손절 폭 참고</td></tr><tr><td>일 시가 지지</td><td>이전 1분봉 검증 통과 ↔ H23(12/12) 세션 시가 닿음 48.2% vs 가짜 49.3%</td><td><span class="wa">⚠</span> 결과 엇갈림 → 약함</td></tr></tbody></table></div>
+</section><section class="card"><h2>C. 운용 원칙 (검증에서 나온 것)</h2>
+<ol><li>방향은 수급·극단 신호(A)로 정한다. 개인이 20일 순매수 중이면 상승형 신호는 약하다.</li><li>레벨(시가·종가·고가·저가·갭·겹침)은 <b>판가름 지도</b>다. 닿는 것만으로는 우위가 없다.</li><li>진입은 반응 구조(H5)를 확인한 뒤, 방향 신호와 같은 쪽일 때만. 시간 손절 15분.</li><li>큰 단위(월)만 효과가 남고, 일·장중으로 내려가면 사라진다 → 월 단위 먼저.</li><li>아래로 붕괴는 신호가 아니다(74% 되돌림). 위로 돌파만 신호(비대칭).</li></ol>
+</section><section class="card"><h2>D. 기각 — 쓰지 말 것</h2>
+<div class="tw"><table><thead><tr><th>주장</th><th>결과</th></tr></thead><tbody><tr><td>레벨에 닿으면 지지·저항 (월·주·일: H9·H19 / 장중 15분: H23 질문 482개)</td><td>가짜 선과 같음, FDR 통과 0</td></tr><tr><td>겹침 구간이 더 강함 (H18)</td><td>폭 효과 빼면 41.8% vs 41.2%</td></tr><tr><td>쓸고 회복 (H20)</td><td>4종 모두 가짜 선 이하</td></tr><tr><td>판가름 뒤 가속 (H21)</td><td>전체 ×1.03 · 월 레벨 돌파만 ×1.16 (표본 밖 코스닥 ×1.07·S&amp;P ×1.08, 미달 = 약한 흔적)</td></tr><tr><td>강한장 3조건 (H24 일봉·장중 30분 가격)</td><td>일봉 +0.3%p · 장중 58%(평균 −1.15pt)</td></tr><tr><td>월 기준가 붕괴 = 2주 하락</td><td>74% 되돌림</td></tr><tr><td>천장 시그널·추세 전환(→하락)</td><td>오히려 반대로 움직임</td></tr><tr><td>호가 고점 신호 · 5분봉 반전 18종 · BB 하단 · 미결 최대 행사가 터치</td><td>우위 없음 또는 반대</td></tr><tr><td>수렴→확산(H14) · 외가콜 반응(H15) · 금요일 변곡(H16) · 금요일 위클리 정리(H17)</td><td>기각</td></tr></tbody></table></div>
+</section><section class="card"><h2>E. 아직 판정 못 함</h2>
+<ul><li>장중 외인 수급 속도(30분 3천억, 강한장 조건②): 장중 투자자 자료 2026-11-19~ 17일뿐</li><li>앵커 VWAP(H22): 일봉 사건 8~22건</li><li>사용자 재량 판독(사전 작도 추세선 등): 차트 판독 일지로 전진 채점 중</li></ul></section>
+</div></body></html>
