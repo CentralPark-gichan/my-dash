@@ -478,7 +478,7 @@ if (true) (() => {
       ['peak_warn v2 (표본 내 정의)', '저점', '8', '88% vs 29%', '80 / 100', '유망 · 전진 채점'], ['동가 H5 (월물)', '저점', '13', '54% vs 29%', '20 / 75', '불안정'],
       ['미결 최대 풋 행사가 터치', '저점', '15', '47% · 극점 근접 67% vs 29%', '80 / 30', '저점 위치만 잘 짚음'], ['호가 신호(S1~S4)·숏커버·반등 분위기·peak_warn 고점', '양쪽', '8~49', '12~40%', '—', '우위 없음·일부 반대']];
     ic.innerHTML = `<summary><b>참고: 장중 실시간 데이터 신호</b> <span class="sub">— 옵션 고점·저점 채점 · 외국인 막판 선물 → 야간 · 수집 기간 짧음(전진 기록 중) · 눌러서 펼치기</span></summary>
-      <div><b>① 실시간 옵션으로 고점·저점 맞히기</b> <span class="sub">(11/23~12/10 14일 · 신호 뒤 60분 안 ±5/3pt 먼저 닿기 · 기준 = 아무 분)</span></div>
+      <div><b>① 실시간 옵션으로 고점·저점 맞히기</b> <a href="intraday_signals_chart.html">→ 일자별 15분봉 신호 지도</a> <span class="sub">(11/23~12/10 14일 · 신호 뒤 60분 안 ±5/3pt 먼저 닿기 · 기준 = 아무 분)</span></div>
       <div style="overflow:auto"><table><thead><tr><th>신호</th><th>쪽</th><th>n</th><th style="text-align:left">적중 vs 기준</th><th>앞/뒤</th><th style="text-align:left">판정</th></tr></thead><tbody>
       ${O.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left">${r[3]}</td><td>${r[4]}</td><td style="text-align:left">${r[5]}</td></tr>`).join('')}</tbody></table></div>
       <div class="sub" style="margin:4px 0 12px">쓸 만한 건 '시간이 들어간 구조'(동가 돌파 → 지지 → 재시험 → 붕괴)뿐 · 순간값(호가·미결 최대·조건 개수)은 무작위와 같거나 반대 · 14일·신호가 같은 날 몰림 → 확정 아님, 1월 초 재채점</div>
