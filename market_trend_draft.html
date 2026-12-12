@@ -87,11 +87,13 @@ if (!FULL) { Object.keys(EVS).forEach(k => { if (!CORE.has(k)) delete EVS[k]; })
   ['추세 전환(→상승)', '추세 전환(→하락)', '추세 전환(→횡보)', '★ 최종 바닥1', '★ 최종 바닥2', G1n, '★ 최종 고점2', '월초 판정: 상승', '월초 판정: 하락', '바닥 상승 시그널'].forEach(k => { if (ev[k]) EVS[k] = ev[k]; });
   const ren = e => ({ ...e, t: e.t === G1 ? G1n : e.t });
   J.events = J.events.filter(e => CORE.has(e.t)).map(ren); J.now.recent = J.now.recent.filter(e => CORE.has(e.t)).map(ren);
-  CORE.add(G1n); VERIFIED.add(G1n); SHOW = new Set(CORE); }
+  CORE.add(G1n); VERIFIED.add(G1n); SHOW = new Set(CORE);
+  // 2026-12-12 사용자 '4개 모두 적용' — 월초 판정▼ 우위 없음(재채점) → 참고: 기본 숨김·범례 클릭 시 표시
+  if (true) { SHOW.delete('월초 판정: 하락'); VERIFIED.delete('월초 판정: 하락'); NOTE['월초 판정: 하락'] = '참고(약함): 우위 없음(12/12 재채점)'; } }
 Object.entries(DRAFT_EV).forEach(([k, v]) => { EVS[k] = v; SHOW.add(k); });
 // 2026-11-26 사용자 '모든 신호 모양은 통일, 확률적으로 강할수록 크게': 수정중에서 모양 = ●, 크기 = 신호 뒤 20일 방향 맞춘 수익·적중(#87·#89 고정값)
 const SIZE = !true ? {} : {'인간지표 H2 공포 항복': 15, '인간지표 H1 투매일': 14, '★ 최종 바닥1': 13, '★ 최종 바닥2': 13, '★ 최종 고점1': 12, '월초 판정: 상승': 11, '월초 판정: 하락': 10, '★ 최종 고점2': 9, '수정안: 인간본성 반영 ▲': 8, '바닥 상승 시그널': 7, '개인 콜 매도 쏠림': 8, '세 축 모두 위': 12, '두 축 이상 아래': 12, '주봉 ★바닥1': 15, '외국인: 외국인 옵션 하락베팅 극단': 11, '월 기준가 둘 다 돌파': 11};  // 2026-11-26 사용자 '너무 커, 작게'
-const SIZE_WHY = {'월 기준가 둘 다 돌파': '10일 +1.32% · 65% (n100, 두 구간 · 아래로 붕괴는 74% 되돌림 = 신호 아님)', '외국인: 외국인 옵션 하락베팅 극단': '20일 +2.53% · 78% (FO5, 단기 1~5일은 더 빠질 수 있음)', '주봉 ★바닥1': '주 마감 진입 4주 +5.43% · 78% / 12주 +13.4% · 89% (n18, #149)', '세 축 모두 위': '세 축 모두 위인 날 20일 +4.38% · 71%', '두 축 이상 아래': '처음 들어선 날 10일 −1.36% · 66% 하락 (위 신호 없으면 −1.85% · 74%)', '개인 콜 매도 쏠림': '단타: 3일 +0.78% · 68% / 10일 +1.34% · 62%', '인간지표 H2 공포 항복': '20일 +4.6% · 적중 78%', '인간지표 H1 투매일': '20일 +3.6% · 67%', '★ 최종 바닥1': '20일 +3.5% · 75%', '★ 최종 바닥2': '20일 +3.5% · 78%', '★ 최종 고점1': '20일 하락 쪽 +2.7% · 75%', '월초 판정: 상승': '월간 ▲ 적중 74%', '월초 판정: 하락': '월간 ▼ 적중 64%', '★ 최종 고점2': '20일 +0.9% · 57%', '수정안: 인간본성 반영 ▲': '약함(무작위 대조 72%)', '바닥 상승 시그널': '참고(약함) · 20일 +0.9~1.3%'};
+const SIZE_WHY = {'월 기준가 둘 다 돌파': '10일 +1.32% · 65% (n100, 두 구간 · 아래로 붕괴는 74% 되돌림 = 신호 아님)', '외국인: 외국인 옵션 하락베팅 극단': '20일 +2.53% · 78% (FO5, 단기 1~5일은 더 빠질 수 있음)', '주봉 ★바닥1': '주 마감 진입 4주 +5.43% · 78% / 12주 +13.4% · 89% (n18, #149)', '세 축 모두 위': '세 축 모두 위인 날 20일 +4.38% · 71% · ⚠ 2023~ 강세장 의존(구간 기준선 대비 2010~17 +0.25·18~22 −0.25·23~ +6.0%p)', '두 축 이상 아래': '처음 들어선 날 10일 −1.36% · 66% 하락 (위 신호 없으면 −1.85% · 74%)', '개인 콜 매도 쏠림': '단타: 3일 +0.78% · 68% / 10일 +1.34% · 62%', '인간지표 H2 공포 항복': '20일 +4.6% · 적중 78%', '인간지표 H1 투매일': '20일 +3.6% · 67%', '★ 최종 바닥1': '20일 +3.5% · 75%', '★ 최종 바닥2': '20일 +3.5% · 78%', '★ 최종 고점1': '20일 하락 쪽 +2.7% · 75%', '월초 판정: 상승': '월간 ▲ 적중 74% · ⚠ 2023~ 강세장 의존(신호일 20일, 구간 기준선 대비 −0.58·+0.91·+8.29%p)', '월초 판정: 하락': '참고(약함): 신호일 20일 구간 기준선 대비 +0.06%p — 우위 없음(12/12 재채점)', '★ 최종 고점2': '20일 +0.9% · 57%', '수정안: 인간본성 반영 ▲': '약함(무작위 대조 72%)', '바닥 상승 시그널': '참고(약함) · 20일 +0.9~1.3%'};
 if (true) Object.keys(EVS).forEach(k => { EVS[k][0] = ['top', 'top2', 'down'].includes(EVS[k][2]) ? '▼' : '▲'; });  // 사용자 '동그라미 말고 삼각형': 상승 쪽 ▲(봉 아래) · 하락 쪽 ▼(봉 위)
 // 2026-11-29 세 축(가격·수급·공포) 지금 모두 위인지·아래인지 — 차트 보라 ▲(모두 위로 들어선 날)·▼(모두 아래)
 (() => {
@@ -390,29 +392,35 @@ if (true) (() => {
   const perf = st => { const ps = (st || '').split(/ · |, | — |·/); const p = ps.find(x => /20일 [+−-]/.test(x)) || ps.find(x => /\d+일 [+−-]/.test(x)) || ps.find(x => /월말 [+−-]/.test(x)) || ps[0] || ''; const n = ps.find(x => /^\d+회/.test(x));
     return p.split(' vs ')[0].replace(/^.*(→|후) */, '').replace(/^.*?(\d+일|월말)/, '$1').replace(/\(n ?\d+\)/, '').trim() + (n ? ` · ${n}` : ''); };  // 1회차 점검: 'vs …'·조건 설명 잘라 결과만
   const R = [];
-  V.filter(s => !s.group.startsWith('고점 경고')).forEach(s => R.push({ n: short(s.name), dir: s.kind, unit: /월초|월 기준가|월 첫|고점1/.test(s.name) ? '월초' : '일봉', ax: axis(s.group), st: s.state === 'on' ? 'on' : s.state === 'watch' ? 'near' : 'off', p: perf(s.stat) }));
+  V.filter(s => !s.group.startsWith('고점 경고')).forEach(s => { let st = s.state === 'on' ? 'on' : s.state === 'watch' ? 'near' : 'off', p = perf(s.stat);
+    // 2026-12-12 사용자 '4개 모두 적용' — 월말까지 켜짐으로 남는 신호는 지금 가격이 조건을 깨면 '깨짐'
+    if (st === 'on' && J.mdb && /^월 기준가 상방/.test(s.name) && !J.mdb.above) { st = 'broken'; p += ` · 지금 K200 ${J.mdb.k200} < 월시가 ${J.mdb.mo}·전월종가 ${J.mdb.pc}`; }
+    if (st === 'on' && J.mdb && /트리플 크라운/.test(s.name) && J.mdb.k200 < J.mdb.mo) { st = 'broken'; p += ` · 지금 월봉 음봉(K200 ${J.mdb.k200} < 월시가 ${J.mdb.mo})`; }
+    R.push({ n: short(s.name), dir: s.kind, unit: /월초|월 기준가|월 첫|고점1/.test(s.name) ? '월초' : '일봉', ax: axis(s.group), st, p }); });
   if (J.wb1) R.push({ n: '★ 주봉 바닥1', dir: 'up', unit: '주봉', ax: '종합', st: J.wb1.on ? 'on' : J.wb1.state === '근접' ? 'near' : 'off', p: '4주 +5.4%(78%) · 12주 +13.4%(89%)' });
-  if (J.axes3) { R.push({ n: '세 축 모두 위', dir: 'up', unit: '일봉', ax: '종합', st: J.axes3.all3 ? 'on' : 'off', p: '20일 +4.38%(71%)' });
+  if (J.axes3) { R.push({ n: '세 축 모두 위', dir: 'up', unit: '일봉', ax: '종합', st: J.axes3.all3 ? 'on' : 'off', p: '20일 +4.38%(71%) · ⚠ 2023~ 강세장 의존' });
     R.push({ n: '두 축 이상 아래', dir: 'down', unit: '일봉', ax: '종합', st: J.axes3.dn2 ? 'on' : 'off', p: '10일 −1.36%(하락 66%)' }); }
   if (J.mdb) R.push({ n: '월시가·전월종가 둘 다 위로 돌파', dir: 'up', unit: '월초', ax: '가격', st: J.mdb.recent && J.mdb.above ? 'on' : J.mdb.above ? 'near' : 'off', p: `10일 +1.32%(65%) · n100${J.mdb.recent && !J.mdb.above ? ` · ${fd(J.mdb.last).slice(5)} 돌파 뒤 다시 아래(유지 실패)` : ''} · 지금 K200 ${J.mdb.k200} / 월시가 ${J.mdb.mo} · 전월종가 ${J.mdb.pc}` });
   if (J.ledger_ctx) { const L = J.ledger_ctx;
     R.push({ n: '상승장 + 고점 신호 3종류↑ 누적', dir: 'down', unit: '일봉', ax: '종합', st: L.reg === 1 && L.kt60 >= 3 ? 'on' : L.reg === 1 && L.kt60 === 2 ? 'near' : 'off', p: `60일 +0.6%·낙폭 −7.8% (평소 +6~11%) · 방향 참고 · 지금 ${L.kt60}종류` });
     R.push({ n: '하락장 + 바닥 신호 4개↑ 겹침', dir: 'up', unit: '일봉', ax: '종합', st: L.reg === -1 && L.ov10 >= 4 ? 'on' : L.reg === -1 && L.ov10 === 3 ? 'near' : 'off', p: `진짜 바닥 36% vs 26% · 20일 상승 70% vs 57% (5개 기간) · 지금 ${L.ov10}개` }); }
   if (F.ics) R.push({ n: '개인 콜 매도 쏠림', dir: 'up', unit: '일봉', ax: '수급', st: F.ics.on ? 'on' : 'off', p: '3일 +0.78%(68%) · 단타' });
-  const ord = {on: 0, near: 1, off: 2};
+  const ord = {on: 0, near: 1, broken: 2, off: 3};
   R.sort((a, b) => ord[a.st] - ord[b.st] || (a.ax === '종합' ? -1 : 0) - (b.ax === '종합' ? -1 : 0));
   const chip = (t, c) => `<span style="display:inline-block;padding:0 6px;margin-right:3px;border-radius:9px;font-size:11.5px;border:1px solid ${c || 'var(--line)'};${c ? 'color:' + c : ''}">${t}</span>`;
   const dchip = d => d === 'down' ? chip('고점', '#2f6fe0') : d === 'info' ? chip('시점', '#7c3aed') : chip('바닥', '#e0343a');
-  const stc = s => s === 'on' ? '<b class="up">● 켜짐</b>' : s === 'near' ? '<b style="color:#c98500">◐ 근접</b>' : '<span class="sub">○</span>';
+  const stc = s => s === 'on' ? '<b class="up">● 켜짐</b>' : s === 'near' ? '<b style="color:#c98500">◐ 근접</b>' : s === 'broken' ? '<b style="color:#6b7280">✕ 깨짐</b>' : '<span class="sub">○</span>';
   // 1회차 점검: 자주 켜지는 보조 신호(월 첫 트리플 크라운 등)가 '바닥 3'처럼 부풀리지 않게 핵심(종합)과 보조를 나눠 셈
-  const cnt = (d, core) => R.filter(r => r.st === 'on' && r.dir === d && (r.ax === '종합') === core).length;
+  // 2026-12-12 재채점: 주봉 ★바닥1은 100%·세 축 모두 위는 51%가 ★바닥1 10일 안 → 같은 증거를 여러 번 세지 않게 묶음 단위로 셈
+  const fam = n => /바닥1|하락베팅/.test(n) ? '★바닥1 묶음' : n;
+  const cnt = (d, core) => new Set(R.filter(r => r.st === 'on' && r.dir === d && (r.ax === '종합') === core).map(r => fam(r.n))).size;
   const onUp = cnt('up', true), onDn = cnt('down', true), subUp = cnt('up', false), subDn = cnt('down', false), near = R.filter(r => r.st === 'near').map(r => r.n);
   const rg = J.regime_now ? J.regime_now.r : '', rgMean = {상승: '바닥 = 눌림 매수 · 고점 = 쉬어가기', 하락: '바닥 = 전환 시도 · 고점 = 하락 지속', 횡보: '신호 대부분 약함'}[rg] || '';
   // 최근 60일 신호: 종류별 묶어서 이름·횟수·마지막 날만
   const grp = {}; (J.now.recent || []).forEach(e => { const g = grp[e.t] || (grp[e.t] = {n: 0, d: ''}); g.n++; if (e.d > g.d) g.d = e.d; });
   const recent = Object.entries(grp).sort((a, b) => a[1].d < b[1].d ? 1 : -1).map(([t, g]) => `<span style="color:${(EVS[t] || ['', 'var(--fg)'])[1]}">${(EVS[t] || ['•'])[0]}</span> ${t}${g.n > 1 ? ' ×' + g.n : ''} <span class="sub">${fd(g.d).slice(5)}</span>`).join(' · ') || '없음';
   $('recent').innerHTML = `<div><b>지금 국면: <span class="${rg === '상승' ? 'up' : rg === '하락' ? 'down' : ''}">${rg || '–'}</span></b> <span class="sub">${rgMean}</span></div>
-    <div style="margin-top:4px"><b>켜진 핵심 신호</b> 바닥 <b class="up">${onUp}</b> · 고점 <b class="down">${onDn}</b> <span class="sub">(보조 바닥 ${subUp} · 보조 고점 ${subDn})</span>${near.length ? ` · 근접 <b style="color:#c98500">${near.join(', ')}</b>` : ''}</div>
+    <div style="margin-top:4px"><b>켜진 핵심 신호</b> <span class="sub">(같은 묶음은 1개)</span> 바닥 <b class="up">${onUp}</b> · 고점 <b class="down">${onDn}</b> <span class="sub">(보조 바닥 ${subUp} · 보조 고점 ${subDn})</span>${near.length ? ` · 근접 <b style="color:#c98500">${near.join(', ')}</b>` : ''}</div>
     <div style="margin-top:4px"><b>최근 60일</b> ${recent}</div>`;
   const board = document.createElement('div'); board.className = 'card'; board.id = 'board';
   board.innerHTML = `<h2>신호판 <span class="sub">— 종류 · 상태 · 과거 성적(코스피200 2010~, 미래정보 없이 검증) · 기준 = <a href="edges_ledger.html">검증 장부</a></span></h2>
