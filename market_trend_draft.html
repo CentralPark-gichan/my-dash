@@ -481,7 +481,7 @@ if (true) (() => {
       <div><b>① 실시간 옵션으로 고점·저점 맞히기</b> <a href="intraday_signals_chart.html">→ 일자별 15분봉 신호 지도</a> <span class="sub">(11/23~12/10 14일 · 신호 뒤 60분 안 ±5/3pt 먼저 닿기 · 기준 = 아무 분)</span></div>
       <div style="overflow:auto"><table><thead><tr><th>신호</th><th>쪽</th><th>n</th><th style="text-align:left">적중 vs 기준</th><th>앞/뒤</th><th style="text-align:left">판정</th></tr></thead><tbody>
       ${O.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:left">${r[3]}</td><td>${r[4]}</td><td style="text-align:left">${r[5]}</td></tr>`).join('')}</tbody></table></div>
-      <div class="sub" style="margin:4px 0 12px">유의미한 것만 표시 — 호가 S1~S4·숏커버 소진·반등 분위기·위클리 동가·H4·peak_warn 고점은 우위 없음/반대로 뺌 · 전환점은 매일 turn_points_log.csv 에 누적 · 14일·신호가 같은 날 몰림 → 확정 아님, 1월 초 재채점</div>
+      <div class="sub" style="margin:4px 0 12px">텔레그램은 동가 H5 월물만(12/13 '확실한 것만'), 나머지는 기록만 · 장중 고점·저점에서 뜨는 신호만 보면 우위 없음(H28: 당일 고가 근처는 대개 더 감, 좋은 신호는 전환 뒤 확인형) · 호가 S1~S4·숏커버 소진·반등 분위기·위클리 동가·H4·peak_warn 고점은 우위 없음/반대로 뺌 · 전환점은 매일 turn_points_log.csv 에 누적 · 14일·신호가 같은 날 몰림 → 확정 아님, 1월 초 재채점</div>
       <div><b>② 외국인 장 막판(15:15 이후) 선물 순매수 변화 → 그날 야간</b> <span class="sub">(H11 B 전진 기록, 11/23~)</span></div>
       <div class="kpis" style="margin:6px 0"><div class="kpi"><div class="sub">막판 +2,000계약↑</div><b>${grp(r => r.chg >= 2000)}</b></div><div class="kpi"><div class="sub">막판 −2,000계약↓</div><b>${grp(r => r.chg <= -2000)}</b></div><div class="kpi"><div class="sub">나머지</div><b>${grp(r => r.chg > -2000 && r.chg < 2000)}</b></div></div>
       <div style="overflow:auto"><table><thead><tr><th>날짜</th><th>막판 변화(계약)</th><th>최종 순매수</th><th>야간 등락</th></tr></thead><tbody>
