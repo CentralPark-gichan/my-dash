@@ -456,14 +456,14 @@ if (true) (() => {
   // 2026-12-13 사용자 '국면별 보유 기간 대시보드에 참고자료로' — H26 (docs/VALIDATION_intraday_bottom_buy_close.md · notes/bottom-signal-holding-rules-001)
   if (true) { const hc = document.createElement('details'); hc.className = 'card'; hc.id = 'holdcard';
     const rg = J.regime_now ? J.regime_now.r : '', hi = c => c === rg ? ' style="background:rgba(79,70,229,.10);font-weight:700"' : '';
-    const T = [['★ 바닥1', '20~60일 (20일 +4.1%·69%)', '3~5일 (길게 들면 우위 사라짐)'], ['★ 바닥2', '10~20일 (10일 +4.4%·91%)', '10~20일 (n6, 표본 작음)'], ['주봉 ★바닥1', '20~60일', '표본 부족'],
-      ['개인 콜 매도 쏠림', '5일', '2일'], ['월 기준가 둘 다 돌파', '10일', '우위 없음'], ['단기 반등 예상', '단기 우위 없음 (40일↑만)', '단기 우위 없음'], ['세 축 모두 위', '3~20일', '표본 작음']];
+    const T = [['★ 바닥1', '20~60일 (20일 +4.1%·69%)', '3~5일 (길게 들면 우위 사라짐)', '표본 부족 (n5)'], ['★ 바닥2', '10~20일 (10일 +4.4%·91%)', '10~20일 (n6, 표본 작음)', '3일 (+1.3%p·100%, n6 표본 작음)'], ['주봉 ★바닥1', '20~60일', '표본 부족', '표본 부족'],
+      ['개인 콜 매도 쏠림', '5일', '2일', '3일 (+0.3%p, 약함)'], ['월 기준가 둘 다 돌파', '10일', '우위 없음', '10일 (+0.9%p·64%)'], ['단기 반등 예상', '단기 우위 없음 (40일↑만)', '단기 우위 없음', '5일 (+0.4%p, 약함)'], ['세 축 모두 위', '3~20일', '표본 작음', '표본 부족']];
     const X = [['종가 < 전일 종가', '2일', '+0.2~1.1% · 너무 빨리 털림'], ['종가 < 전일 시가', '3~4일', '+0.2~1.3% · 털림'], ['종가 < 전일 저가', '5~6일', '+0.3~2.5%'], ['전일 종가 아래 이틀 연속', '7~10일', '중간 (★바닥2 상승장 +4.9%·82%)'],
       ['종가 < 신호일 저가', '20~30일', '평균 큼·승률 20~40% (큰 추세 몇 번 의존)'], ['그냥 20일 보유', '20일', '<b>대부분 최고</b> (★바닥1 +3.5%·75% · ★바닥2 +3.5%·78% · 주봉 +4.5%·78%)']];
     hc.innerHTML = `<summary><b>참고: 바닥 신호 국면별 보유 기간</b> <span class="sub">— 지금 국면 <b>${rg || '–'}</b> 열 강조 · 눌러서 펼치기</span></summary>
       <div class="sub" style="margin-bottom:6px">2010~ 코스피 일봉, 신호일 <b>종가</b> 진입 · 같은 국면 평소 대비, 두 구간(2010~17·2018~) 모두 플러스인 보유일 · 국면 = 신호 전날 확정</div>
-      <div style="overflow:auto"><table><thead><tr><th>신호</th><th style="text-align:left"${hi('상승')}>상승장</th><th style="text-align:left"${hi('하락')}>하락장</th></tr></thead><tbody>
-      ${T.map(r => `<tr><td>${r[0]}</td><td style="text-align:left"${hi('상승')}>${r[1]}</td><td style="text-align:left"${hi('하락')}>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+      <div style="overflow:auto"><table><thead><tr><th>신호</th><th style="text-align:left"${hi('상승')}>상승장</th><th style="text-align:left"${hi('하락')}>하락장</th><th style="text-align:left"${hi('횡보')}>횡보장</th></tr></thead><tbody>
+      ${T.map(r => `<tr><td>${r[0]}</td><td style="text-align:left"${hi('상승')}>${r[1]}</td><td style="text-align:left"${hi('하락')}>${r[2]}</td><td style="text-align:left"${hi('횡보')}>${r[3]}</td></tr>`).join('')}</tbody></table></div>
       <div style="margin-top:12px"><b>추세 유지 청산 규칙 비교</b> <span class="sub">(최대 60일)</span></div>
       <div style="overflow:auto"><table><thead><tr><th>이렇게 팔면</th><th>평균 보유</th><th style="text-align:left">결과</th></tr></thead><tbody>
       ${X.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td style="text-align:left">${r[2]}</td></tr>`).join('')}</tbody></table></div>
