@@ -62,7 +62,8 @@ const PASSV = ['확정 통과','통과(주의)'], WEAKV = ['약함','반대'];
 let SHOW = null, TIMEMAP = {}, WEAK = false;
 const sym = s => s.v === '반대' ? '#9aa0aa' : (s.d < 0 ? '#2f6fe0' : '#e0343a');
 function drawMarks(isIdx, times){
-  const S = (X.sigs[TF] || []).filter(s => PASSV.includes(s.v) || (WEAK && WEAKV.includes(s.v)));
+  // 2026-12-17 사용자 '과거 바닥 신호가 하나도 없어' → 바닥 쪽 약함 신호는 기본으로 흐린 원 표시(고점 쪽 약함·반대는 참고 눌러야)
+  const S = (X.sigs[TF] || []).filter(s => PASSV.includes(s.v) || (WEAK && WEAKV.includes(s.v)) || (s.d > 0 && s.v === '약함'));
   if (!SHOW) SHOW = new Set((X.sigs[TF] || []).map(s => s.n));
   TIMEMAP = {};
   const mk = [];
@@ -71,10 +72,10 @@ function drawMarks(isIdx, times){
       mk.push({time:t, position: s.d < 0 ? 'aboveBar' : 'belowBar', color: pass ? sym(s) : (s.v === '반대' ? 'rgba(154,160,170,.7)' : (s.d < 0 ? 'rgba(47,111,224,.5)' : 'rgba(224,52,58,.5)')), shape: pass ? (s.d < 0 ? 'arrowDown' : 'arrowUp') : 'circle', size: pass ? 1.2 : 0.6, text: ''}); }); });
   mk.sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
   cs.setMarkers(mk);
-  const nPass = (X.sigs[TF] || []).filter(s => PASSV.includes(s.v)).length, nWeak = (X.sigs[TF] || []).filter(s => WEAKV.includes(s.v)).length;
-  document.getElementById('mk').innerHTML = `<span class="sub">통계 검증 통과 ${nPass}개${nPass ? '' : ' (이 봉에서는 없음)'}</span>` +
+  const nPass = (X.sigs[TF] || []).filter(s => PASSV.includes(s.v)).length, nWeak = (X.sigs[TF] || []).filter(s => WEAKV.includes(s.v) && !(s.d > 0 && s.v === '약함')).length;
+  document.getElementById('mk').innerHTML = `<span class="sub">통계 검증 통과 ${nPass}개${nPass ? '' : ' (이 봉에서는 없음)'} · ▲흐린 원 = 바닥 쪽 약한 신호(통계상 약함, 확인 보조)</span>` +
     S.map(s => `<span data-n="${s.n}" class="${SHOW.has(s.n) ? '' : 'off'}"><b style="color:${sym(s)}">${s.d < 0 ? '▼' : '▲'}</b>${s.n}${PASSV.includes(s.v) ? '' : '<span class="sub"> (' + s.v + ')</span>'}</span>`).join('') +
-    (nWeak ? `<span data-w="1" class="sub"><u>${WEAK ? '참고(약함·반대) 숨기기' : '참고: 약함·반대 ' + nWeak + '개 보기'}</u></span>` : '');
+    (nWeak ? `<span data-w="1" class="sub"><u>${WEAK ? '참고(약함·반대) 숨기기' : '참고: 고점 쪽 약함·반대 ' + nWeak + '개 보기'}</u></span>` : '');
 }
 document.getElementById('mk').onclick = e => { const b = e.target.closest('span[data-n],span[data-w]'); if (!b) return;
   if (b.dataset.w) WEAK = !WEAK; else { const n = b.dataset.n; SHOW.has(n) ? SHOW.delete(n) : SHOW.add(n); } show(cur); };
