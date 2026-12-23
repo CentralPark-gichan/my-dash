@@ -3,8 +3,22 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--fg:#e8eaf0;--sub:#9aa0aa;--line:#2a2f3a;--th:#1d212a}}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;font-size:15px;line-height:1.6}.wrap{max-width:1180px;margin:0 auto;padding:12px 16px 40px}
 h1{font-size:21px;margin:4px 0 8px}h2{font-size:17px;margin:0 0 8px}.sub{color:var(--sub);font-size:12.5px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th{background:var(--th);text-align:left;font-weight:600}th,td{border-bottom:1px solid var(--line);padding:7px 9px;white-space:nowrap}.wa{color:#d97706}</style></head>
-<body><div class="wrap"><h1>지지구간 종목 <span class=sub>20261223 종가 · 코스피·코스닥 전 종목 주봉</span></h1>
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}th{background:var(--th);text-align:left;font-weight:600}th,td{border-bottom:1px solid var(--line);padding:7px 9px;white-space:nowrap}.wa{color:#d97706}</style><style id="mdtop-css">
+.mdtop{--md-panel:#ffffff;--md-ink:#101828;--md-sub:#475467;--md-line:#eaecf0;--md-hover:#f5f6fa;--md-acc:#4f46e5;--md-acc-soft:#eef0ff;
+ position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--md-panel) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--md-line);
+ font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;margin:0 0 8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}}
+:root[data-theme="dark"] .mdtop{--md-panel:#15171c;--md-ink:#f2f4f7;--md-sub:#c0c5d0;--md-line:#252830;--md-hover:#1c1f26;--md-acc:#8b85ff;--md-acc-soft:#23224a}
+.mdtop .in{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+.mdtop .brand{font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;color:var(--md-ink)}
+.mdtop .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--md-acc),#9a8cff);display:inline-block}
+.mdtop nav.mdnav{display:flex;gap:2px;flex-wrap:wrap;margin:0}
+.mdtop nav.mdnav a{padding:6px 12px;border-radius:8px;color:var(--md-sub);text-decoration:none;font-size:13.5px;font-weight:500;background:none}
+.mdtop nav.mdnav a:hover{background:var(--md-hover)}
+.mdtop nav.mdnav a.on{background:var(--md-acc-soft);color:var(--md-acc);font-weight:700}
+@media (max-width:700px){.mdtop nav.mdnav a{padding:5px 8px;font-size:12.5px}}
+</style></head>
+<body><div class="mdtop"><div class="in"><div class="brand"><i></i>My Dash</div><nav class="mdnav"><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a><a href="support_zone.html" class="on">지지구간 종목</a><a href="edges_ledger.html">검증 장부</a></nav></div></div><div class="wrap"><h1>지지구간 종목 <span class=sub>20261223 종가 · 코스피·코스닥 전 종목 주봉</span></h1>
 <p class="sub">예전 고점들을 이은 상승 빗변(저항) → 돌파 후 +15% 이상 → 깨지지 않고 되돌아와 그 선을 지지로 시험하는 종목 · 50일 거래대금 10억↑ · ★ = 전날 없던 종목</p>
 <div class="card"><b class=wa>관찰용</b> — 검증(#TL-retest, 2016~, 사건 4,030건): 같은 조정 구간의 아무 종목 대비 8주 뒤 수익 차이 +0.2%p(80% 구간 −0.3~+0.7, 두 구간 모두 0 포함) → <b>단독 매수 신호 우위 없음</b>. 수급·이익과 함께 볼 후보 목록</div>
 <div class="card"><b>가르는 조건(#TL-split, 두 구간 통과)</b> — 재시험 때 <b>코스피 20일 수익 ≤ −2%</b> + <b>종목 RSI ≤ 37</b>이면 8주 뒤 +2.7%·+5.3%(상승 53·54%), 둘 다 반대(코스피 ≥ +2%·RSI ≥ 45)면 −9.0%·−3.4%(가짜 지지 83·78%). 오늘 코스피 20일 <b>+11.2% → 불리(≥+2%)</b> · 표의 RSI 칸 확인</div>
