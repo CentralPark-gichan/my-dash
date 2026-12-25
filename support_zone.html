@@ -69,7 +69,9 @@ async function show(c){
   }catch(e){if(q===seq){D=null;render();t.textContent='차트를 불러오지 못했어요 ('+c+')';}}
 }
 function list(k){for(const [x,e] of [['w','lw'],['d','ld'],['s','ls_'],['f','lf']])document.getElementById(e).style.display=x===k?'':'none';document.querySelectorAll('#ls button[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===k));document.getElementById('ff').style.display=k==='s'||k==='f'?'none':'';}
-document.querySelectorAll('#ls button[data-l]').forEach(b=>b.onclick=()=>list(b.dataset.l));
-document.getElementById('ff').onclick=e=>e.target.classList.toggle('on',document.body.classList.toggle('first'));
+document.querySelectorAll('#ls button[data-l]').forEach(b=>b.onclick=()=>{first(false);list(b.dataset.l);});
+function first(on){document.body.classList.toggle('first',on);const b=document.getElementById('ff');b.classList.toggle('on',on);b.textContent=on?'전체 보기로 돌아가기':'첫 지지만 보기';
+  document.querySelectorAll('#lw h2,#ld h2').forEach(h=>{if(!h.dataset.t)h.dataset.t=h.textContent;const box=h.closest('.card')||h.parentElement,a=box.querySelectorAll('tr:has(td)').length,n=box.querySelectorAll('tr:has(td):not(.f2)').length;h.textContent=on?h.dataset.t.replace(/[(][0-9]+[)]$/,'')+'· 첫 지지만 '+n+' / 전체 '+a:h.dataset.t;});}
+document.getElementById('ff').onclick=()=>first(!document.body.classList.contains('first'));
 list('w');render();
 </script></body></html>
