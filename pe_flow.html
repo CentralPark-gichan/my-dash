@@ -3,7 +3,7 @@
 <head><script>window.PEMODE = true;</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사모투신 수급전략</title>
+<title>사모·투신 수급 종목</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#f4f5f8;--panel:#fff;--ink:#16171b;--sub:#4b4e57;--muted:#8b8f99;--line:#e7e8ee;--hover:#f6f6fa;--sel:#efedfd;
@@ -222,7 +222,7 @@ nav details[name=mdg]>summary::-webkit-details-marker{display:none}nav details[n
 nav details[name=mdg]>summary:hover,nav details[name=mdg][open]>summary{background:var(--md-hover,var(--hover))}
 nav details[name=mdg]:has(a.on)>summary{background:var(--md-acc-soft,var(--acc-soft));color:var(--md-acc,var(--acc));font-weight:700}
 nav details[name=mdg]>div{position:absolute;left:0;top:calc(100% + 6px);display:grid;gap:2px;min-width:170px;padding:6px;background:var(--md-panel,var(--panel,#fff));border:1px solid var(--md-line,var(--line));border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:60}
-nav details[name=mdg]>div a{white-space:nowrap}
+nav details[name=mdg]>div a{white-space:nowrap}nav details[name=mdg]>div .mdh{padding:8px 12px 2px;font-size:11.5px;font-weight:600;color:var(--md-sub,var(--sub));opacity:.75}nav details[name=mdg]>div .mdh:first-child{padding-top:4px}nav details[name=mdg]>div .mdh:not(:first-child){border-top:1px solid var(--md-line,var(--line));margin-top:4px}
 @media(max-width:700px){nav details[name=mdg]>summary{padding:6px 8px}nav details[name=mdg]+details>div{left:auto;right:0}}
 /* 2026-12-26 가독성: 어두운 화면에서 빨강·파랑 글자를 밝게 */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--up:#f26a6e;--down:#6b9bf5}:root:not([data-theme="light"]) body:not(.kr):has(.topbar){--up:#3dbb8b;--down:#f26a6e}:root:not([data-theme="light"]) [style*="color:#e0343a"],:root:not([data-theme="light"]) [style*="color: #e0343a"]{color:#f26a6e!important}:root:not([data-theme="light"]) [style*="color:#2f6fe0"],:root:not([data-theme="light"]) [style*="color: #2f6fe0"]{color:#6b9bf5!important}:root:not([data-theme="light"]) [style*="color:#4f46e5"]{color:#a29cff!important}:root:not([data-theme="light"]) [style*="color:#8b3fd9"]{color:#c08bf5!important}:root:not([data-theme="light"]) .wrap a:not([class]){color:#a9a4ff}:root:not([data-theme="light"]) .vtabs button.on{background:#5a52d9;color:#fff}:root:not([data-theme="light"]) [style*="color:#9333ea"],:root:not([data-theme="light"]) [style*="color:#7c3aed"]{color:#c08bf5!important}:root:not([data-theme="light"]) [style*="color:#b91c1c"],:root:not([data-theme="light"]) [style*="color:#d23f31"]{color:#f26a6e!important}:root:not([data-theme="light"]) [style*="color:#6b7280"]{color:#a9afba!important}:root:not([data-theme="light"]) [style*="color:#8b5a2b"]{color:#c9975f!important}}
@@ -231,12 +231,12 @@ nav details[name=mdg]>div a{white-space:nowrap}
 <body>
 <div class="topbar"><div class="in">
   <div class="brand"><i></i>My Dash</div>
-  <nav class="navs"><a href="today.html">오늘</a><details name="mdg"><summary>시장 전략</summary><div><a href="market_trend_draft.html">코스피</a><a href="soxx_trend.html">미국 반도체·나스닥</a><a href="us_timing.html">지수 투자 전략</a><a href="taerin_check.html">시장 점검판</a><a href="crypto_trend.html">가상자산</a><a href="asia_trend.html">대만·일본</a></div></details><details name="mdg"><summary>종목 전략</summary><div><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="support_zone.html">지지구간 종목</a></div></details><a href="edges_ledger.html">검증</a></nav>
+  <nav class="navs"><a href="today.html">오늘</a><details name="mdg"><summary>시장 전략</summary><div><b class="mdh">투자 전략</b><a href="us_timing.html">지수 투자 전략</a><b class="mdh">시장별 추세</b><a href="market_trend_draft.html">코스피 추세</a><a href="soxx_trend.html">미국 반도체·나스닥 추세</a><a href="asia_trend.html">대만·일본 추세</a><a href="crypto_trend.html">가상자산 추세</a><b class="mdh">시장 점검</b><a href="taerin_check.html">시장 점검판</a></div></details><details name="mdg"><summary>종목 전략</summary><div><b class="mdh">매매 전략</b><a href="kr_trend.html">국내 추세 종목</a><a href="pe_flow.html">사모·투신 수급 종목</a><b class="mdh">후보 찾기</b><a href="us.html">미국 추세 종목</a><a href="support_zone.html">지지구간 종목</a></div></details><a href="edges_ledger.html">검증</a></nav>
   <div class="sq" id="sqbox" style="display:none"><input id="sq" type="search" placeholder="종목 검색 (이름·코드)" autocomplete="off"><div id="sqlist"></div></div>
   <span class="day" id="day"></span>
 </div></div>
 <div class="wrap">
-  <div class="pagehead"><h1 id="ttl">미국 추세·눌림목</h1><div class="vtabs" id="vtabs"><button data-v="sum" class="on">오늘의 판단</button><button data-v="list">종목</button><button data-v="flow" id="vtFlow">수급</button><button data-v="pe" id="vtPe" style="display:none">사모투신 수급전략</button></div><div class="mstrip" id="mstrip"></div></div>
+  <div class="pagehead"><h1 id="ttl">사모·투신 수급 종목</h1><div class="vtabs" id="vtabs"><button data-v="sum" class="on">오늘의 판단</button><button data-v="list">종목</button><button data-v="flow" id="vtFlow">수급</button><button data-v="pe" id="vtPe" style="display:none">사모·투신 수급 종목</button></div><div class="mstrip" id="mstrip"></div></div>
   <div class="view on" id="v-sum">
   <section class="card"><div class="sec-h"><span class="dot"></span>오늘의 시장 <span class="sub">시장 방향(M)</span></div><div id="market"></div></section>
   <section class="card" id="regcard" style="display:none"></section>
@@ -1217,14 +1217,14 @@ setTimeout(initSearch);
 // ---- view switching & detail tabs ----
 let VIEW = 'sum';
 try { VIEW = (location.hash.slice(1) || localStorage.getItem('view') || 'sum'); } catch (e) {}
-// ── 사모투신 수급전략 별도 페이지 모드 (trend_screen.py가 pe_flow.html에 PEMODE=true를 넣음) ──
+// ── 사모·투신 수급 종목 별도 페이지 모드 (trend_screen.py가 pe_flow.html에 PEMODE=true를 넣음) ──
 if (window.PEMODE) {
   const vp = document.getElementById('v-pe');
   vp.prepend(document.getElementById('pfcard'));
   vp.append(document.getElementById('ifcard'), document.getElementById('dtcard'));
   document.querySelectorAll('#vtabs button').forEach(b => { b.style.display = b.dataset.v === 'pe' ? '' : 'none'; });
-  $('#ttl').textContent = '사모투신 수급전략';
-  document.title = '사모투신 수급전략';
+  $('#ttl').textContent = '사모·투신 수급 종목';
+  document.title = '사모·투신 수급 종목';
   VIEW = 'pe';
 } else {
   // 2026-11-25 사용자: '국내 정배열·돌파 수급 탭의 사모수급 전략은 겹치니 없애줘' → 사모 전략·사모투신 매수 카드는 pe_flow.html에만 표시(렌더 로직은 유지, 숨김 보관)
