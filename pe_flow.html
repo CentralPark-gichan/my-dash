@@ -47,7 +47,7 @@ h1{font-size:20px;margin:0;letter-spacing:-.3px}
 .chip:hover{border-color:var(--acc);color:var(--acc)}
 .tl{padding:6px 18px 16px}
 .tl .it{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.tl .it:last-child{border:0}
-.tl .tag{flex:0 0 72px;text-align:center;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;height:fit-content;background:var(--hover);color:var(--sub)}
+.tl .tag{flex:0 0 72px;text-align:center;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;height:fit-content;background:var(--hover);color:var(--sub)}
 .tag.new{background:var(--acc-soft);color:var(--acc)}.tag.sell{background:rgba(210,63,49,.1);color:var(--bad)}.tag.buy{background:rgba(27,158,108,.12);color:var(--ok)}.tag.rep{background:rgba(201,133,0,.12);color:var(--warn)}
 .tl .bd{font-size:13px;line-height:1.7}.tl .bd a{color:var(--ink);text-decoration:none}.tl .bd a:hover{color:var(--acc)}
 .listhead{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;flex-wrap:wrap}
@@ -66,17 +66,17 @@ th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:
 th:first-child,td:first-child{text-align:left}
 tbody tr{cursor:pointer}tbody tr:hover{background:var(--hover)}tbody tr.sel{background:var(--sel)}
 .up{color:var(--up)}.down{color:var(--down)}
-.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;background:var(--hover);color:var(--sub)}
+.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:var(--hover);color:var(--sub)}
 .badge.ok{background:rgba(27,158,108,.12);color:var(--ok)}.badge.warn{background:rgba(201,133,0,.13);color:var(--warn)}
 .count{color:var(--muted);font-size:12px}
 .detailcard{scroll-margin-top:64px}
 .detail{padding:16px 18px}
 .dtitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.dtitle b{font-size:20px;letter-spacing:-.3px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0}
-.kv{background:var(--hover);border-radius:10px;padding:9px 11px}.kv span{display:block;color:var(--muted);font-size:11px}.kv b{font-weight:650;font-size:13px}
+.kv{background:var(--hover);border-radius:10px;padding:9px 11px}.kv span{display:block;color:var(--muted);font-size:12px}.kv b{font-weight:650;font-size:13px}
 .checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #price,#s_price{height:400px}#rsi,#s_rsi{height:120px;border-top:1px solid var(--line)}#flowc,#s_flowc{height:0;border-top:1px solid var(--line)}#flowc.on,#s_flowc.on{height:130px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:6px 0}
 .legend i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:4px}
 .why{margin-top:14px;border:1px solid var(--acc);border-radius:12px;padding:12px 14px;background:linear-gradient(0deg,var(--panel),var(--acc-soft))}
 .why-h{font-weight:800;font-size:15px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.why p{margin:8px 0;line-height:1.65;font-size:13.5px}
@@ -115,7 +115,7 @@ td.nm b{font-size:14px}td.nm .sub{font-size:12px}
 .sv{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .sv.v-break{color:#fff;background:#c4382b}.sv.v-exit{color:#c4382b;background:rgba(210,63,49,.14)}.sv.v-warn{color:#b57600;background:rgba(201,133,0,.15)}
 .sv.v-rs{color:var(--sub);background:var(--hover)}.sv.v-re{color:#13865b;background:rgba(27,158,108,.12)}
-.tg{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.tg{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
 .tg.ld{background:rgba(201,133,0,.16);color:#a86d00}.tg.py{background:var(--acc-soft);color:var(--acc)}.tg.tr{background:rgba(210,63,49,.12);color:var(--bad)}
 .rbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 2px}.rbar i{display:block}
 .zbar{position:relative;display:flex;height:9px;border-radius:5px;overflow:hidden;min-width:120px}
@@ -187,11 +187,11 @@ details.ptsbox .pts{margin:8px 0 0}
 .filters input:focus,.filters select:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);background:var(--panel)}
 .fmore{border:1px solid var(--line);background:var(--panel);color:var(--sub);font:inherit;font-size:12.5px;font-weight:650;padding:6px 12px;border-radius:9px;cursor:pointer}
 .fmore.on{border-color:var(--acc);color:var(--acc)}
-.fmore .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px}
+.fmore .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--acc);color:#fff;font-size:12px}
 .fadv{display:none;flex-wrap:wrap;gap:8px 16px;padding:10px 18px 12px;border-top:1px dashed var(--line);font-size:12.5px}
 .fadv.on{display:flex}.fadv label{display:flex;gap:6px;align-items:center;color:var(--sub);white-space:nowrap}
 .fadv input[type=number]{width:70px;border:1px solid transparent;background:var(--hover);color:var(--ink);border-radius:9px;padding:5px 9px;font:inherit}
-th{font-size:11.5px;font-weight:650;letter-spacing:.2px;text-transform:none;background:var(--panel)}
+th{font-size:12px;font-weight:650;letter-spacing:.2px;text-transform:none;background:var(--panel)}
 th,td{padding:10px 10px}
 tbody tr{transition:background .1s}tbody tr.sel{box-shadow:inset 3px 0 0 var(--acc)}
 .seg{border-radius:10px}.seg button{border-radius:8px}
@@ -224,6 +224,9 @@ nav details[name=mdg]:has(a.on)>summary{background:var(--md-acc-soft,var(--acc-s
 nav details[name=mdg]>div{position:absolute;left:0;top:calc(100% + 6px);display:grid;gap:2px;min-width:170px;padding:6px;background:var(--md-panel,var(--panel,#fff));border:1px solid var(--md-line,var(--line));border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:60}
 nav details[name=mdg]>div a{white-space:nowrap}
 @media(max-width:700px){nav details[name=mdg]>summary{padding:6px 8px}nav details[name=mdg]+details>div{left:auto;right:0}}
+/* 2026-12-26 가독성: 어두운 화면에서 빨강·파랑 글자를 밝게 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{--up:#f26a6e;--down:#6b9bf5}:root:not([data-theme="light"]) body:not(.kr):has(.topbar){--up:#3dbb8b;--down:#f26a6e}:root:not([data-theme="light"]) [style*="color:#e0343a"],:root:not([data-theme="light"]) [style*="color: #e0343a"]{color:#f26a6e!important}:root:not([data-theme="light"]) [style*="color:#2f6fe0"],:root:not([data-theme="light"]) [style*="color: #2f6fe0"]{color:#6b9bf5!important}:root:not([data-theme="light"]) [style*="color:#4f46e5"]{color:#a29cff!important}:root:not([data-theme="light"]) [style*="color:#8b3fd9"]{color:#c08bf5!important}:root:not([data-theme="light"]) .wrap a:not([class]){color:#a9a4ff}:root:not([data-theme="light"]) .vtabs button.on{background:#5a52d9;color:#fff}:root:not([data-theme="light"]) [style*="color:#9333ea"],:root:not([data-theme="light"]) [style*="color:#7c3aed"]{color:#c08bf5!important}:root:not([data-theme="light"]) [style*="color:#b91c1c"],:root:not([data-theme="light"]) [style*="color:#d23f31"]{color:#f26a6e!important}:root:not([data-theme="light"]) [style*="color:#6b7280"]{color:#a9afba!important}:root:not([data-theme="light"]) [style*="color:#8b5a2b"]{color:#c9975f!important}}
+:root[data-theme="dark"] body{--up:#f26a6e;--down:#6b9bf5}:root[data-theme="dark"] body:not(.kr):has(.topbar){--up:#3dbb8b;--down:#f26a6e}:root[data-theme="dark"] [style*="color:#e0343a"],:root[data-theme="dark"] [style*="color: #e0343a"]{color:#f26a6e!important}:root[data-theme="dark"] [style*="color:#2f6fe0"],:root[data-theme="dark"] [style*="color: #2f6fe0"]{color:#6b9bf5!important}:root[data-theme="dark"] [style*="color:#4f46e5"]{color:#a29cff!important}:root[data-theme="dark"] [style*="color:#8b3fd9"]{color:#c08bf5!important}:root[data-theme="dark"] .wrap a:not([class]){color:#a9a4ff}:root[data-theme="dark"] .vtabs button.on{background:#5a52d9;color:#fff}:root[data-theme="dark"] [style*="color:#9333ea"],:root[data-theme="dark"] [style*="color:#7c3aed"]{color:#c08bf5!important}:root[data-theme="dark"] [style*="color:#b91c1c"],:root[data-theme="dark"] [style*="color:#d23f31"]{color:#f26a6e!important}:root[data-theme="dark"] [style*="color:#6b7280"]{color:#a9afba!important}:root[data-theme="dark"] [style*="color:#8b5a2b"]{color:#c9975f!important}
 </style><script id="mdgrp-js">addEventListener("click",e=>document.querySelectorAll("details[name=mdg][open]").forEach(d=>{if(!d.contains(e.target)||e.target.closest("a"))d.open=false}))</script></head>
 <body>
 <div class="topbar"><div class="in">
@@ -334,6 +337,7 @@ DATA.rows.forEach(r => { const j = FJ(r); r.flow_judge = j[2]; r.flow_lab = j; }
 const SV_CLS = s => ({'붕괴':'v-break','이탈':'v-exit','경고':'v-warn','RS 약화':'v-rs','재진입 시도':'v-re'})[s] || 'v-rs';
 const SV_ORD = {'붕괴':0,'이탈':1,'경고':2,'RS 약화':3,'재진입 시도':4};
 DATA.rows.forEach(r => { if (r.exited) r.exit_sev_ord = SV_ORD[r.exit_severity] ?? 9; });
+const FR = d => { const q = String(d || '').replace(/-/g, ''); return q.length === 8 && (Date.now() - new Date(`${q.slice(0, 4)}-${q.slice(4, 6)}-${q.slice(6)}`)) / 864e5 <= 12; };  // 12일 넘게 멈춘 자료는 숨김
 const fmtD = d => d ? `${d.slice(4,6)}/${d.slice(6)}` : '–';
 // 추세 3단계 흐름 (research/trend_stage.py): 골든 → 정배열 → 지속, 경과는 일(주봉은 주)
 const STG = (r, w) => { const s = w ? r.wstage : r.stage, u = w ? '주' : '일', ago = x => x == null ? '' : x === 0 ? '오늘' : x + u + ' 경과';
@@ -655,11 +659,11 @@ async function initRegime() {
   const fcol = v => v <= 20 ? '#2f6fe0' : v <= 40 ? '#4f8ff0' : v < 60 ? 'var(--muted)' : v < 80 ? '#e07a34' : '#e0343a';
   const pk = (m) => { const p = F.price[m], h = (F.hts || {})[m]; return `<div class="kpi"><div class="sub">${m} 공포탐욕 (가격 · 2010~ 검증)</div><b style="font-size:22px;color:${fcol(p.fg)}">${p.fg} <span style="font-size:13px">${p.label}</span></b>
     <div class="sub">5일 전 ${p.fg_5d} · 20일 최저 ${p.fg_min20} · 히스토그램 ${p.hist > 0 ? '+' : ''}${p.hist}${p.hist > 0 && p.fg <= 30 ? ' · <b>공포 속 반등 시작</b>' : ''}</div>
-    ${h ? `<div class="sub">HTS 5요소(VKOSPI·P/C·국채) ${h.fg} ${h.label} · 오실레이터 ${h.osc > 0 ? '+' : ''}${h.osc} · ${fmtD(h.date)}</div>` : ''}</div>`; };
+    ${h && FR(h.date) ? `<div class="sub">HTS 5요소(VKOSPI·P/C·국채) ${h.fg} ${h.label} · 오실레이터 ${h.osc > 0 ? '+' : ''}${h.osc} · ${fmtD(h.date)}</div>` : ''}</div>`; };
   const C = F.capit;
   const box = document.createElement('div');
   box.innerHTML = `<div class="sec-h" style="padding-top:0">군중 심리 — 공포에 팔고 FOMO에 산다 <span class="sub">가격 F&amp;G = RSI14·125일 모멘텀·20일 이격·252일 고점 위치·변동성(각 252일 백분위) · 0 극단 공포 ~ 100 극단 탐욕</span></div>
-    <div class="kpis">${pk('KOSPI')}${pk('KOSDAQ')}${C ? `<div class="kpi"><div class="sub">개인 항복 (지수↓ & 개인 순매도 연속)</div><b style="font-size:18px;color:${C.streak >= 2 ? '#e0343a' : 'var(--ink)'}">${C.state}</b><div class="sub">${fmtD(C.date)} KOSPI ${C.ret > 0 ? '+' : ''}${C.ret}% · 개인 ${C.ind_tr > 0 ? '+' : ''}${C.ind_tr}조${(C.runs || []).length ? ` · 최근 항복 ${C.runs.slice(-1)[0].from}~ ${C.runs.slice(-1)[0].ind_tr}조` : ''}</div></div>` : ''}</div>
+    <div class="kpis">${pk('KOSPI')}${pk('KOSDAQ')}${C && FR(C.date) ? `<div class="kpi"><div class="sub">개인 항복 (지수↓ & 개인 순매도 연속)</div><b style="font-size:18px;color:${C.streak >= 2 ? '#e0343a' : 'var(--ink)'}">${C.state}</b><div class="sub">${fmtD(C.date)} KOSPI ${C.ret > 0 ? '+' : ''}${C.ret}% · 개인 ${C.ind_tr > 0 ? '+' : ''}${C.ind_tr}조${(C.runs || []).length ? ` · 최근 항복 ${C.runs.slice(-1)[0].from}~ ${C.runs.slice(-1)[0].ind_tr}조` : ''}</div></div>` : ''}</div>
     <div class="sub" style="padding:0 20px 14px;line-height:1.7">검증(2010~, 다음 거래일부터): <b>극단 공포(≤20)</b> 뒤 20일 KOSPI +1.7%·상승 64% (기준 +0.7%·55%), KOSDAQ +1.9%·61% (기준 +0.4%) — <b>단기 반등 우위</b>. 60일은 우위 약함.
       <b>극단 탐욕(≥80)은 매도 신호가 아님</b> — 60일 +4.4%(기준 +2.3%), 추세가 FOMO로 더 간다. 공포는 '분할 매수 준비', 탐욕은 '추세 추종 유지 + 이탈 규칙 엄수'로 쓴다.</div>`;
   $('#regcard').appendChild(box);
@@ -793,7 +797,7 @@ async function initPeFlow() {
   let spark = '';
   if (E.length > 1) {
     const v = E.map(e => e.equity), mn = Math.min(...v, J.cap0), mx = Math.max(...v, J.cap0), X = i => 4 + i * 292 / (v.length - 1), Y = x => 46 - (x - mn) / ((mx - mn) || 1) * 40;
-    spark = `<svg viewBox="0 0 300 50" style="width:300px;height:50px"><line x1="0" x2="300" y1="${Y(J.cap0)}" y2="${Y(J.cap0)}" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="${ret >= 0 ? '#e0343a' : '#2f6fe0'}" stroke-width="2" points="${v.map((x, i) => `${X(i)},${Y(x)}`).join(' ')}"/></svg>`;
+    spark = `<svg viewBox="0 0 300 50" style="width:100%;max-width:300px;height:auto"><line x1="0" x2="300" y1="${Y(J.cap0)}" y2="${Y(J.cap0)}" stroke="var(--line)" stroke-dasharray="3 3"/><polyline fill="none" stroke="${ret >= 0 ? '#e0343a' : '#2f6fe0'}" stroke-width="2" points="${v.map((x, i) => `${X(i)},${Y(x)}`).join(' ')}"/></svg>`;
   }
   const gtag = g => g === 'IBS' ? '<span class="tg" style="color:#1b9e6c;border-color:#1b9e6c">하락장 IBS</span>' : g === 'FILL' ? '<span class="tg" style="color:#9aa0aa;border-color:#9aa0aa">KOSPI 채우기</span>' : `<span class="tg" style="color:${g === 'S' ? '#e0343a' : '#4f46e5'};border-color:${g === 'S' ? '#e0343a' : '#4f46e5'}">${g}급</span>`;
   $('#pfcard').style.display = '';
@@ -1585,6 +1589,12 @@ async function show(code) {
 }
 render();
 const first = filtered()[0]; if (first) show(first.code);
+
+// 2026-12-26 가독성: 긴 규칙·설명 문단은 한 줄만 보이고 '자세히'로 펼침
+(() => { const st = document.createElement('style'); st.textContent = '.lgx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;padding-bottom:0!important}.lgb{font:inherit;font-size:12.5px;color:var(--acc);background:none;border:0;padding:4px 0;margin:0 0 6px;cursor:pointer;display:block}'; document.head.appendChild(st);
+  const run = () => document.querySelectorAll('.card .sub').forEach(x => { if (x.dataset.lg || !['DIV', 'SPAN'].includes(x.tagName) || x.closest('details,table,.kpi') || x.querySelector('table,button,input,select,svg,details') || x.textContent.trim().length < 150) return; x.dataset.lg = 1; x.classList.add('lgx');
+    const b = document.createElement('button'); b.className = 'lgb'; b.textContent = '자세히 ▾'; b.setAttribute('aria-expanded', 'false'); b.style.paddingLeft = getComputedStyle(x).paddingLeft; b.onclick = e => { e.stopPropagation(); const o = x.classList.toggle('lgx'); b.textContent = o ? '자세히 ▾' : '접기 ▴'; b.setAttribute('aria-expanded', String(!o)); }; x.after(b); });
+  addEventListener('load', () => { run(); setTimeout(run, 1200); setTimeout(run, 4000); }); document.addEventListener('click', () => setTimeout(run, 300)); })();
 </script>
 <script id="mdfresh">(()=>{const chk=a=>fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(r=>{const t=Date.parse(r.headers.get("last-modified")||""),k="mdf"+location.pathname;if(!r.ok||!t||t<=Date.parse(document.lastModified)+2e3)return;if(a&&sessionStorage.getItem(k)!=t){sessionStorage.setItem(k,t);location.reload();return}if(document.getElementById("mdnew"))return;const b=document.createElement("button");b.id="mdnew";b.textContent="새 자료가 올라왔습니다 · 새로고침";b.style.cssText="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;font:600 14px 'Malgun Gothic',sans-serif;padding:9px 16px;border:0;border-radius:20px;background:#4f46e5;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)";b.onclick=()=>location.reload();document.body.append(b)}).catch(()=>{});if(location.protocol=="https:"){let l=Date.now();chk(1);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-l>6e4){l=Date.now();chk(0)}})}})()</script></body>
 </html>
