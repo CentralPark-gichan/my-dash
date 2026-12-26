@@ -215,11 +215,20 @@ tbody tr{transition:background .1s}tbody tr.sel{box-shadow:inset 3px 0 0 var(--a
 .kpis{grid-template-columns:1fr 1fr}.cl{grid-template-columns:1fr}.dtabs{overflow-x:auto}.dtabs button{white-space:nowrap}}
 /* 2026-11-22 가독성 */body{font-size:15px;line-height:1.6;word-break:keep-all}.sub{font-size:13px}.sec-h{font-size:16px}.cc{font-size:13.5px}.cc .t{font-size:15px}.cc .ds{line-height:1.65}.pts{font-size:14.5px}.tl .bd{font-size:14px}.filters{font-size:13.5px}.kpi .l{font-size:13px}.hl{font-size:15px}.regime{font-size:14px}.chip{font-size:13px}
 </style>
-</head>
+<style id="mdgrp-css">
+nav.navs,nav.mdnav{align-items:center}nav details[name=mdg]{position:relative}
+nav details[name=mdg]>summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:8px;color:var(--md-sub,var(--sub));font-size:13.5px;font-weight:500;white-space:nowrap}
+nav details[name=mdg]>summary::-webkit-details-marker{display:none}nav details[name=mdg]>summary::after{content:" \25BE";font-size:11px}
+nav details[name=mdg]>summary:hover,nav details[name=mdg][open]>summary{background:var(--md-hover,var(--hover))}
+nav details[name=mdg]:has(a.on)>summary{background:var(--md-acc-soft,var(--acc-soft));color:var(--md-acc,var(--acc));font-weight:700}
+nav details[name=mdg]>div{position:absolute;left:0;top:calc(100% + 6px);display:grid;gap:2px;min-width:170px;padding:6px;background:var(--md-panel,var(--panel,#fff));border:1px solid var(--md-line,var(--line));border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:60}
+nav details[name=mdg]>div a{white-space:nowrap}
+@media(max-width:700px){nav details[name=mdg]>summary{padding:6px 8px}nav details[name=mdg]+details>div{left:auto;right:0}}
+</style><script id="mdgrp-js">addEventListener("click",e=>document.querySelectorAll("details[name=mdg][open]").forEach(d=>{if(!d.contains(e.target)||e.target.closest("a"))d.open=false}))</script></head>
 <body>
 <div class="topbar"><div class="in">
   <div class="brand"><i></i>My Dash</div>
-  <nav class="navs"><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="us_timing.html">미국 ETF 타이밍</a><a href="taerin_check.html">시장 점검판</a><a href="pe_flow.html">사모투신 수급전략</a><a href="market_trend_draft.html">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a><a href="support_zone.html">지지구간 종목</a><a href="edges_ledger.html">검증 장부</a></nav>
+  <nav class="navs"><a href="today.html">오늘</a><details name="mdg"><summary>시장</summary><div><a href="market_trend_draft.html">코스피</a><a href="soxx_trend.html">미국 반도체·나스닥</a><a href="us_timing.html">미국 ETF 타이밍</a><a href="taerin_check.html">시장 점검판</a><a href="crypto_trend.html">가상자산</a><a href="asia_trend.html">대만·일본</a></div></details><details name="mdg"><summary>종목</summary><div><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="support_zone.html">지지구간 종목</a></div></details><a href="edges_ledger.html">검증</a></nav>
   <div class="sq" id="sqbox" style="display:none"><input id="sq" type="search" placeholder="종목 검색 (이름·코드)" autocomplete="off"><div id="sqlist"></div></div>
   <span class="day" id="day"></span>
 </div></div>
@@ -618,18 +627,18 @@ async function initRegime() {
   const guide = {'추세': '업종 Breadth 60% 이상 — 주도 업종 Top3에 100%. 우리 추세 종목 매수도 정상 비중', '비추세': '업종 Breadth 40~60% — 주도 업종 Top3의 상대모멘텀 강도에 따라 25~100%. 추세 종목은 선별·비중 축소',
     '회복': '업종 Breadth 30~40% — 직전 6개월 주도 업종 중 5~15% 눌린 업종만 총 50%. 신규 추세 매수는 소액', '역추세': '업종 Breadth 30% 미만 — 개별 업종·종목 대신 KOSPI 낙폭 비례 매수(−12% 50%, −18% 75%, −24% 100%). 추세 종목 신규 매수 보류'}[R.regime];
   $('#regcard').style.display = '';
-  $('#regcard').innerHTML = `<div class="sec-h">시장 국면 · 투자 비중 <span class="sub">${R.date} · 태린이아빠 국장 V2.4 규칙을 우리 업종지수 66개에 적용 · 월말 리밸런싱 기준</span></div>
+  $('#regcard').innerHTML = `<details id="regfold"><summary class="sec-h" style="cursor:pointer">참고: V2.4 규칙의 시장 국면 <span class="sub">비중은 '오늘' 화면에서 정함 · ${R.date} · 태린이아빠 국장 V2.4 규칙을 우리 업종지수 66개에 적용 · 월말 리밸런싱 기준</span></summary>
     <div class="kpis">
       <div class="kpi"><div class="sub">국면</div><b style="font-size:22px;color:${col}">${R.regime}</b></div>
       <div class="kpi"><div class="sub">업종 Breadth (120일선 위)</div><b style="font-size:22px">${fmt(R.breadth * 100, 0)}%</b></div>
-      <div class="kpi"><div class="sub">권장 주식 비중</div><b style="font-size:22px">${fmt(R.exposure * 100, 0)}%</b><div class="sub">${W}</div></div>
+      <div class="kpi"><div class="sub">이 규칙의 비중</div><b style="font-size:22px">${fmt(R.exposure * 100, 0)}%</b><div class="sub">${W}</div></div>
       <div class="kpi"><div class="sub">KOSPI 252일 고점 대비</div><b style="font-size:22px" class="${R.dd < 0 ? 'down' : 'up'}">${fmt(R.dd * 100, 1)}%</b><div class="sub">MA200 ${R.kospi_above200 ? '위' : '아래'} · 6M ${fmt(R.kospi_mom6 * 100, 1)}%</div></div>
       <div class="kpi"><div class="sub">KOSPI Fear &amp; Greed (가격 기반)</div><b style="font-size:22px">${fmt(R.fg, 0)}</b><div class="sub">히스토그램 ${R.hist > 0 ? '+' : ''}${fmt(R.hist, 2)}${R.fg_rebound ? ' · 과매도 반등 신호' : ''}</div></div>
     </div>
     <div class="sub" style="padding:0 20px 8px;line-height:1.7"><b>${R.regime}</b>: ${guide}<br>
       V2.4 업종 점수 상위: ${(R.top || []).slice(0, 6).map(([n, s]) => `${n} ${s > 0 ? '+' : ''}${s}`).join(' · ') || '적격 업종 없음(120일선 위 & 6M 상대모멘텀>0)'}<br>
       백테스트(2024-02~, 업종지수 근사): 누적 +339% vs KOSPI +99%, MDD −37.6% vs −45.5%, 샤프 1.54 vs 0.86 · 단, 역추세 KOSPI 매수는 2026년 9~10월 −16%·−13%(떨어지는 칼) — 분할로</div>
-    <div id="regchart" style="height:200px;margin:0 16px 16px"></div>`;
+    <div id="regchart" style="height:200px;margin:0 16px 16px"></div></details>`;
   const ch = LightweightCharts.createChart($('#regchart'), {layout: {background: {color: css('--panel')}, textColor: css('--muted'), fontSize: 11},
     grid: {vertLines: {visible: false}, horzLines: {color: css('--line')}}, autoSize: true, leftPriceScale: {visible: true, borderVisible: false}, rightPriceScale: {borderVisible: false}});
   const tt = R.t.map(x => `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}`);

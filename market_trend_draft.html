@@ -29,7 +29,16 @@ svg text{font-family:inherit}table{border-collapse:collapse;width:100%;font-size
 .mdtop nav.mdnav a:hover{background:var(--md-hover)}
 .mdtop nav.mdnav a.on{background:var(--md-acc-soft);color:var(--md-acc);font-weight:700}
 @media (max-width:700px){.mdtop nav.mdnav a{padding:5px 8px;font-size:12.5px}}
-</style></head><body><div class="mdtop"><div class="in"><div class="brand"><i></i>My Dash</div><nav class="mdnav"><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="us_timing.html">미국 ETF 타이밍</a><a href="taerin_check.html">시장 점검판</a><a href="pe_flow.html">사모투신 수급전략</a><a href="market_trend_draft.html" class="on">시장추세(KOSPI)</a><a href="soxx_trend.html">시장추세(SOXX 등)</a><a href="crypto_trend.html">시장추세(가상자산)</a><a href="asia_trend.html">시장추세(대만/일본)</a><a href="support_zone.html">지지구간 종목</a><a href="edges_ledger.html">검증 장부</a></nav></div></div><div class="wrap">
+</style><style id="mdgrp-css">
+nav.navs,nav.mdnav{align-items:center}nav details[name=mdg]{position:relative}
+nav details[name=mdg]>summary{list-style:none;cursor:pointer;padding:6px 12px;border-radius:8px;color:var(--md-sub,var(--sub));font-size:13.5px;font-weight:500;white-space:nowrap}
+nav details[name=mdg]>summary::-webkit-details-marker{display:none}nav details[name=mdg]>summary::after{content:" \25BE";font-size:11px}
+nav details[name=mdg]>summary:hover,nav details[name=mdg][open]>summary{background:var(--md-hover,var(--hover))}
+nav details[name=mdg]:has(a.on)>summary{background:var(--md-acc-soft,var(--acc-soft));color:var(--md-acc,var(--acc));font-weight:700}
+nav details[name=mdg]>div{position:absolute;left:0;top:calc(100% + 6px);display:grid;gap:2px;min-width:170px;padding:6px;background:var(--md-panel,var(--panel,#fff));border:1px solid var(--md-line,var(--line));border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:60}
+nav details[name=mdg]>div a{white-space:nowrap}
+@media(max-width:700px){nav details[name=mdg]>summary{padding:6px 8px}nav details[name=mdg]+details>div{left:auto;right:0}}
+</style><script id="mdgrp-js">addEventListener("click",e=>document.querySelectorAll("details[name=mdg][open]").forEach(d=>{if(!d.contains(e.target)||e.target.closest("a"))d.open=false}))</script></head><body><div class="mdtop"><div class="in"><div class="brand"><i></i>My Dash</div><nav class="mdnav"><a href="today.html">오늘</a><details name="mdg"><summary>시장</summary><div><a href="market_trend_draft.html" class="on">코스피</a><a href="soxx_trend.html">미국 반도체·나스닥</a><a href="us_timing.html">미국 ETF 타이밍</a><a href="taerin_check.html">시장 점검판</a><a href="crypto_trend.html">가상자산</a><a href="asia_trend.html">대만·일본</a></div></details><details name="mdg"><summary>종목</summary><div><a href="kr_trend.html">국내 정배열·돌파</a><a href="us.html">미국 추세·눌림목</a><a href="pe_flow.html">사모투신 수급전략</a><a href="support_zone.html">지지구간 종목</a></div></details><a href="edges_ledger.html">검증</a></nav></div></div><div class="wrap">
 <div class="card" style="border-color:#f08c00"><b>시장추세(KOSPI)</b> · 검토용 — #88 결과로 늦은 하락형 3신호(추세 전환→하락·천장 시그널·천장에서 하락 전환)에 “참고” 표시를 붙인 버전. 본 시장추세 페이지는 아직 그대로</div>
 <h1>KOSPI 시장 추세</h1><div class="sub" id="hd"></div>
 <div class="card"><div class="kpis" id="now"></div><div class="sub" id="recent" style="margin-top:10px;line-height:1.8"></div></div>
