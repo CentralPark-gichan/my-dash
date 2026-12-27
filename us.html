@@ -214,6 +214,8 @@ tbody tr{transition:background .1s}tbody tr.sel{box-shadow:inset 3px 0 0 var(--a
 .listhead{flex-wrap:wrap}.pagehead{gap:10px}.mstrip{margin-left:0;gap:10px}.vtabs{order:2}.topbar .in{gap:10px}.navs a{padding:5px 8px;font-size:12.5px}
 .kpis{grid-template-columns:1fr 1fr}.cl{grid-template-columns:1fr}.dtabs{overflow-x:auto}.dtabs button{white-space:nowrap}}
 /* 2026-11-22 가독성 */body{font-size:15px;line-height:1.6;word-break:keep-all}.sub{font-size:13px}.sec-h{font-size:16px}.cc{font-size:13.5px}.cc .t{font-size:15px}.cc .ds{line-height:1.65}.pts{font-size:14.5px}.tl .bd{font-size:14px}.filters{font-size:13.5px}.kpi .l{font-size:13px}.hl{font-size:15px}.regime{font-size:14px}.chip{font-size:13px}
+/* 2026-12-27 접는 묶음 */
+.grp{margin:0 0 16px}.grp>summary{cursor:pointer;list-style:none;padding:14px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:700;font-size:15px}.grp>summary::-webkit-details-marker{display:none}.grp>summary::after{content:"펼치기 ▾";float:right;font-size:12.5px;font-weight:500;color:var(--acc)}.grp[open]>summary::after{content:"접기 ▴"}.grp[open]>summary{margin-bottom:16px}
 </style>
 <style id="mdgrp-css">
 nav.navs,nav.mdnav{align-items:center}nav details[name=mdg]{position:relative}
@@ -236,27 +238,34 @@ nav details[name=mdg]>div a{white-space:nowrap}nav details[name=mdg]>div .mdh{pa
   <span class="day" id="day"></span>
 </div></div>
 <div class="wrap">
-  <div class="pagehead"><h1 id="ttl">미국 추세 종목</h1><div class="vtabs" id="vtabs"><button data-v="sum" class="on">오늘의 판단</button><button data-v="list">종목</button><button data-v="flow" id="vtFlow">수급</button><button data-v="pe" id="vtPe" style="display:none">사모투신 수급전략</button></div><div class="mstrip" id="mstrip"></div></div>
+  <div class="pagehead"><h1 id="ttl">미국 추세 종목</h1><div class="vtabs" id="vtabs"><button data-v="sum" class="on">신호·장부</button><button data-v="list">종목</button><button data-v="flow" id="vtFlow">수급</button><button data-v="pe" id="vtPe" style="display:none">사모투신 수급전략</button></div><div class="mstrip" id="mstrip"></div></div>
   <div class="view on" id="v-sum">
+  <!-- 2026-12-27 구조 개편: 오늘 할 일 → 장부 → 후보 → 왜 오르나(접힘) → 시장·수급 참고(접힘). 접힌 묶음은 펼친 상태를 기기에 기억 -->
+  <section class="card" id="tdcard" style="display:none"></section>
+  <section class="card" id="plancard" style="display:none"></section>
+  <section class="card" id="ppcard" style="display:none"></section>
+  <section class="card" id="candcard" style="display:none"></section>
+  <details class="grp" id="grpwhy"><summary>왜 오르나 <span class="sub">오늘의 판단 · 업종 · 리포트</span></summary>
+  <div id="overview" style="display:contents"></div>
+  <section class="card" id="indcard" style="display:none"></section>
+  <section class="card" id="rmcard" style="display:none"></section>
+  </details>
+  <details class="grp" id="grpref"><summary>시장·수급 참고 <span class="sub">매매 규칙에는 쓰지 않음</span></summary>
   <section class="card"><div class="sec-h"><span class="dot"></span>오늘의 시장 <span class="sub">시장 방향(M)</span></div><div id="market"></div></section>
   <section class="card" id="regcard" style="display:none"></section>
-  <section class="card" id="tdcard" style="display:none"></section>
-  <section class="card" id="candcard" style="display:none"></section>
-  <section class="card" id="plancard" style="display:none"></section>
   <section class="card" id="fgatecard" style="display:none"></section>
-  <section class="card" id="ppcard" style="display:none"></section>
   <section class="card" id="k6card" style="display:none"></section>
   <section class="card" id="botcard" style="display:none"></section>
   <section class="card" id="optcard" style="display:none"></section>
-  <section class="card" id="indcard" style="display:none"></section>
-  <section class="card" id="rmcard" style="display:none"></section>
-  <div id="overview" style="display:contents"></div>
+  </details>
   </div>
   <div class="view" id="v-stock"><section class="card" id="stockcard"></section></div>
   <div class="view" id="v-pe">
   <section class="card" id="pecard" style="display:none"></section>
+  <details class="grp" id="grppe"><summary>업종 ETF 강도 · 지표 뜻 <span class="sub">참고</span></summary>
   <section class="card" id="peetf" style="display:none"></section>
   <section class="card" id="peglos" style="display:none"></section>
+  </details>
   </div>
   <div class="view" id="v-flow">
   <section class="card" id="pfcard" style="display:none"></section>
@@ -323,7 +332,7 @@ document.title = META.title;
   const k = (l, v, pct) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${pct != null ? `<div class="bar"><b style="width:${Math.min(100, pct)}%"></b></div>` : ''}</div>`;
   $('#mstrip').innerHTML = `<span>200일선 위<b>${m.above200}%</b></span><span>템플릿<b>${m.template_pct}%</b></span><span>지수<b>${m.ew_stage}단계</b></span><span class="pill ${weak ? 'warn' : 'ok'}">${weak ? '약세 국면' : '우호 국면'}</span>`;
   $('#market').innerHTML = `<div class="kpis">${k('200일선 위 종목', m.above200 + '%', m.above200)}${k('50일선 위 종목', m.above50 + '%', m.above50)}${k('트렌드 템플릿 통과', m.template_pct + '%', m.template_pct * 5)}${k('동일가중 지수 (와인스타인)', m.ew_stage + '단계 <span class="sub">고점 대비 ' + m.ew_from_high + '%</span>')}</div>
-    <div class="regime ${weak ? 'warn' : 'ok'}">${weak ? '약세 국면 — 시장이 약하면 주도주도 함께 하락. 비중 축소·신규 진입 신중 (백테스트: 약세장 눌림 매수 20일 -0.7%)' : '우호적 국면 — 눌림목 매수 유효'}</div>`; }
+    <div class="regime ${weak ? 'warn' : 'ok'}">${weak ? '약세 국면 — 시장이 약하면 주도주도 함께 빠지기 쉬움 (약세장 눌림 매수 20일 -0.7%). 참고만 하고 매매는 장부 규칙대로' : '우호적 국면 — 눌림목 매수 유효'}</div>`; }
 let tab = 'st2', sortKey = 'rs', sortDir = -1, selected = null;
 const COLS = [['symbol','종목'],['why_rank','상승 이유'],['ind_T','업종 판정'],['trend_days','추세 일수'],['stage','단계'],['close','종가'],['pct','등락'],['rs','RS'],['mrs','지수대비'],['trig_score','트리거'],['pull_score','눌림점수'],['depth_pct','고점대비%'],['support','지지선'],['pct_f','외인 수급 P'],['etf_score','ETF 수급'],
   ['retrace_pct','되돌림%',1],['vol_ratio_5_50','거래량비',1],['rsi','RSI',1],['weinstein','W단계',1],['template_score','템플릿',1],['mktcap_b','시총',1],['industry','업종',1]];
@@ -573,7 +582,7 @@ function indPanel(d) {
   return `<div id="indpanel" style="margin:4px 18px 16px;border:1px solid ${RG[d.regime]};border-radius:14px;padding:12px 14px">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="tg" style="color:${RG[d.regime]};border-color:${RG[d.regime]}">${d.regime}</span><b style="font-size:15px">${d.industry}</b>
       <span class="sub">T ${fmt(d.T, 0)} / E ${fmt(d.E, 0)}${(q => q ? ` · 코스피대비 1M ${fmt(q.x21, 1)}% / 3M ${fmt(q.x63, 1)}% / 6M ${fmt(q.x126, 1)}% · Mansfield ${fmt(q.mrs, 0)}` : '')(RSI && RSI.industries[d.industry])} · 정배열 ${fmt(d.br_stack, 0)}% · 영업이익 YoY ${d.op_yoy == null ? '–' : fmt(d.op_yoy, 0) + '%'} → 컨센 ${d.op_yoy_cns == null ? '–' : fmt(d.op_yoy_cns, 0) + '%'} · 시총 상위 ${d.members.length}종목</span>
-      <span style="margin-left:auto;display:flex;gap:6px">${hasOpt ? `<button class="btn" onclick="indListFilter('${d.industry}')">추세 목록에서 보기</button>` : '<span class="sub">추세 목록에 이 업종 종목 없음</span>'}<button class="btn" onclick="setView('sum');$('#indcard').scrollIntoView({block:'start'})">← 업종 판정표</button></span></div>
+      <span style="margin-left:auto;display:flex;gap:6px">${hasOpt ? `<button class="btn" onclick="indListFilter('${d.industry}')">추세 목록에서 보기</button>` : '<span class="sub">추세 목록에 이 업종 종목 없음</span>'}<button class="btn" onclick="setView('sum');$('#grpwhy').open=true;$('#indcard').scrollIntoView({block:'start'})">← 업종 판정표</button></span></div>
     <div style="overflow:auto;margin-top:8px"><table class="rmt"><thead><tr><th style="text-align:left">종목</th><th>시총</th><th title="정배열 / 템플릿 8/8">추세</th><th>20일</th><th>60일</th><th title="최근 분기 영업이익 YoY">영업이익</th><th title="리포트 검증점수 등급 (v20)">리포트</th><th title="Mansfield RS (지수 대비, 0 위 = 강함) · RS 등급(12-1)">지수대비</th><th></th></tr></thead><tbody>
     ${d.members.map(m => `<tr data-mc="${m.code}"><td style="text-align:left"><b>${m.name}</b> <span class="sub">${m.code}</span></td><td>${fmt(m.cap_jo, 1)}조</td>
       <td>${m.tmpl ? '<span class="tg py">8/8</span>' : m.stack ? '<span class="tg">정배열</span>' : '<span class="sub">–</span>'}</td><td>${pc(m.r20)}</td><td>${pc(m.r60)}</td><td>${pc(m.op_yoy)}</td>
@@ -603,7 +612,7 @@ function renderInd() {
     <td>${pc(d.op_yoy)} → ${pc(d.op_yoy_cns)}</td><td>${fmt(d.rep_v_per, 1)} <span class="sub">${d.rep_cov}종목</span></td>
     <td><b style="color:${fc(d.flow_p)}">${d.flow_p == null ? '–' : 'P' + fmt(d.flow_p, 0)}</b></td><td class="${sign(d.r20)}">${fmt(d.r20, 1)}%</td>
     <td style="text-align:left;white-space:normal;min-width:180px" class="sub">${(d.stack_names.length ? d.stack_names : d.leaders).slice(0, 4).join(', ')}</td></tr>`;
-  $('#indcard').innerHTML = `<div class="sec-h">산업 탑다운 — 업종 자체의 추세·이익 모멘텀 <span class="sub">${IND.date} · 업종 ${L.length}개 · 주도 ${cnt('주도')} · 이익 선행 ${cnt('이익 선행')} · 추세만 ${cnt('추세만')} · 소외 ${cnt('소외')} · <b title="업종지수 자체가 완전 정배열(종가>50>150>200, 200일선 상승)인 업종 수 — T는 업종 간 상대 순위라 시장 전체가 약할 땐 이 숫자로 절대 수준을 확인">업종지수 정배열 ${L.filter(d => d.idx_pos === 100).length}/${L.length}</b></span></div>
+  $('#indcard').innerHTML = `<div class="sec-h">산업 탑다운 — 업종 자체의 추세·이익 모멘텀 <span class="sub">${fmtD(String(IND.date).replace(/-/g, ''))} · 업종 ${L.length}개 · 주도 ${cnt('주도')} · 이익 선행 ${cnt('이익 선행')} · 추세만 ${cnt('추세만')} · 소외 ${cnt('소외')} · <b title="업종지수 자체가 완전 정배열(종가>50>150>200, 200일선 상승)인 업종 수 — T는 업종 간 상대 순위라 시장 전체가 약할 땐 이 숫자로 절대 수준을 확인">업종지수 정배열 ${L.filter(d => d.idx_pos === 100).length}/${L.length}</b></span></div>
     <div class="sub" style="padding:4px 20px 0;line-height:1.6">백테스트(2024~, 정배열 종목 8,184건): 같은 추세 종목이라도 <b>업종 추세 상위 3분위면 60일 시장대비 +6.0%</b>, 하위면 −0.2% · 업종 내 정배열 비율 60%↑면 +8.2%(승률 53%) → <b>개별 추세는 업종 추세가 받쳐 줄 때 산다</b></div>
     <div class="rmgrid"><div>${indScatter(L)}</div><div class="sub" style="line-height:1.75;font-size:12.5px">
       <b style="color:#e0343a">주도</b> 업종 추세·이익 모두 상위 → 이 업종의 추세 종목을 1순위로<br>
@@ -631,7 +640,7 @@ async function initRegime() {
   const guide = {'추세': '업종 Breadth 60% 이상 — 주도 업종 Top3에 100%. 우리 추세 종목 매수도 정상 비중', '비추세': '업종 Breadth 40~60% — 주도 업종 Top3의 상대모멘텀 강도에 따라 25~100%. 추세 종목은 선별·비중 축소',
     '회복': '업종 Breadth 30~40% — 직전 6개월 주도 업종 중 5~15% 눌린 업종만 총 50%. 신규 추세 매수는 소액', '역추세': '업종 Breadth 30% 미만 — 개별 업종·종목 대신 KOSPI 낙폭 비례 매수(−12% 50%, −18% 75%, −24% 100%). 추세 종목 신규 매수 보류'}[R.regime];
   $('#regcard').style.display = '';
-  $('#regcard').innerHTML = `<details id="regfold"><summary class="sec-h" style="cursor:pointer">참고: V2.4 규칙의 시장 국면 <span class="sub">비중은 '오늘' 화면에서 정함 · ${R.date} · 태린이아빠 국장 V2.4 규칙을 우리 업종지수 66개에 적용 · 월말 리밸런싱 기준</span></summary>
+  $('#regcard').innerHTML = `<details id="regfold"><summary class="sec-h" style="cursor:pointer">참고: V2.4 규칙의 시장 국면 <span class="sub">비중은 '오늘' 화면에서 정함 · ${fmtD(String(R.date))} · 태린이아빠 국장 V2.4 규칙을 우리 업종지수 66개에 적용 · 월말 리밸런싱 기준</span></summary>
     <div class="kpis">
       <div class="kpi"><div class="sub">국면</div><b style="font-size:22px;color:${col}">${R.regime}</b></div>
       <div class="kpi"><div class="sub">업종 Breadth (120일선 위)</div><b style="font-size:22px">${fmt(R.breadth * 100, 0)}%</b></div>
@@ -946,7 +955,7 @@ async function initTrendToday() {
     <span class="sub">${kind === 'in' ? `<b>${x.signal || ''}</b> · RS ${x.rs ?? '–'} · 오늘 ${x.pct > 0 ? '+' : ''}${x.pct}% · 거래량 ${x.vr}배${x.warn ? ` · <span class="neg">${x.warn}</span>` : ''}` : `${fmtD(x.since)} 진입 · ${x.days}거래일 · 추세 중 ${x.ret > 0 ? '+' : ''}${x.ret}% · <b>${x.why || ''}</b>`}${x.liquid ? '' : ' · 거래대금 10억 미만'}</span></div>`;
   const sec = (title, L, kind, col) => `<div style="padding:4px 20px 0"><b style="color:${col}">${title} ${L.length}</b></div><div class="picks">${L.map(x => chip(x, kind)).join('') || '<div class="sub" style="padding:6px 0">없음</div>'}</div>`;
   $('#tdcard').style.display = '';
-  $('#tdcard').innerHTML = `<div class="sec-h">오늘 추세 진입 · 이탈 <span class="sub">${fmtD(D.date)} · 미국 정규장 종가로 판정 · 현재 추세 중 ${D.n_in_trend}종목 <br>${D.rule || ''}</span></div>
+  $('#tdcard').innerHTML = `<div class="sec-h">오늘 추세 진입 · 이탈 <span class="sub">${fmtD(D.date)} · ${isKR ? '그날 18:30까지 데이터로 종가 판정(NXT 종가 매매 기준)' : '미국 정규장 종가로 판정'} · 현재 추세 중 ${D.n_in_trend}종목 <br>${D.rule || ''}</span></div>
     ${sec('▲ 신규 추세 진입', D.entries, 'in', '#1b9e6c')}${sec('▼ 추세 이탈', D.exits, 'out', '#d23f31')}<div style="height:12px"></div>`;
   $('#tdcard').onclick = e => { const c = e.target.closest('[data-c]'); if (c) (isKR ? openStock : goStock)(c.dataset.c); };
 }
@@ -1011,7 +1020,7 @@ async function initPlan() {
   const trow = o => `<tr data-c="${o.code}" style="cursor:pointer"><td>${o.side === 'BUY' ? '<b class="up">신규 진입</b>' : '<b class="down">편출</b>'}</td><td style="text-align:left"><b>${o.name}</b></td><td>${o.qty.toLocaleString()}</td><td>${Math.round(o.ref_px).toLocaleString()}</td><td>${o.slot}</td><td style="text-align:left" class="sub">${o.reason}${o.side === 'BUY' ? ' · 경고 ' + o.warnings : ''}</td></tr>`;
   const crow = c => `<tr data-c="${c.code}" style="cursor:pointer"><td>${fmtD(c.date)}</td><td style="text-align:left"><b>${c.name}</b></td><td>${c.slot}</td><td class="${sign(c['ret%'])}"><b>${pc(c['ret%'])}</b></td></tr>`;
   $('#plancard').style.display = '';
-  $('#plancard').innerHTML = `<div class="sec-h">운용안 장부 — 3천만 원 · 15칸 <span class="sub">${fmtD(P.start)}부터 · ${P.rule} · 신호일 종가 체결 가정, 비용 반영 · 실제 주문은 직접</span></div>
+  $('#plancard').innerHTML = `<div class="sec-h">운용안 장부 — ${Math.round(P.capital / 1e4).toLocaleString()}만 원 · ${P.slots}칸 <span class="sub">${fmtD(P.start)}부터 · ${P.rule} · 신호일 종가 체결 가정, 비용 반영 · 실제 주문은 직접</span></div>
     <div style="padding:6px 20px;display:flex;gap:22px;flex-wrap:wrap">
       <div>평가 <b>${Math.round(P.value).toLocaleString()}원</b> <b class="${sign(P.ret)}">${pc(P.ret)}</b></div><div>보유 <b>${P.holdings.length}</b>/${P.slots}칸 · 현금 ${Math.round(P.cash).toLocaleString()}원</div>
       <div>청산 ${P.n_closed}건${P.n_closed ? ' · 승률 ' + P.win + '%' : ''}</div></div>
@@ -1221,7 +1230,7 @@ try { VIEW = (location.hash.slice(1) || localStorage.getItem('view') || 'sum'); 
 if (window.PEMODE) {
   const vp = document.getElementById('v-pe');
   vp.prepend(document.getElementById('pfcard'));
-  vp.append(document.getElementById('ifcard'), document.getElementById('dtcard'));
+  vp.append(document.getElementById('ifcard'), document.getElementById('dtcard'), document.getElementById('grppe'));  // 2026-12-27 장부 → 오늘 신호 → 매수 상위 → 참고(접힘)
   document.querySelectorAll('#vtabs button').forEach(b => { b.style.display = b.dataset.v === 'pe' ? '' : 'none'; });
   $('#ttl').textContent = '사모투신 수급전략';
   document.title = '사모투신 수급전략';
@@ -1231,6 +1240,7 @@ if (window.PEMODE) {
   const hid = document.createElement('div'); hid.hidden = true; document.body.append(hid);
   ['pfcard', 'ifcard', 'dtcard'].forEach(id => { const el = document.getElementById(id); if (el) hid.append(el); });
 }
+document.querySelectorAll('details.grp').forEach(d => { const k = 'grp_' + d.id; try { d.open = localStorage.getItem(k) === '1'; } catch (e) {} d.addEventListener('toggle', () => { try { localStorage.setItem(k, d.open ? '1' : '0'); } catch (e) {} if (d.open) dispatchEvent(new Event('resize')); }); });
 function setView(v) {
   if (!document.getElementById('v-' + v)) v = 'sum';
   if (v === 'flow' && META.market !== 'KR') v = 'sum';
